@@ -4,9 +4,49 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ZEDEX | المتجر الإلكتروني</title>
-    <script src="https://cdn.tailwindcss.com"></script>
     <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+        body { background-color: #111111; color: #ffffff; line-height: 1.6; }
+        header { text-align: center; padding: 40px 20px; border-bottom: 1px solid #333; }
+        header h1 { font-size: 2.5rem; color: #ff3333; }
+        .hero { padding: 40px 20px; text-align: center; background: #1a1a1a; }
+        .hero h2 { font-size: 2rem; margin-bottom: 15px; }
+        .products { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 30px 20px; }
+        .product-card { background: #1a1a1a; border-radius: 8px; padding: 20px; width: 300px; text-align: center; border: 1px solid #333; }
+        .product-card h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        .price { font-size: 1.2rem; color: #00e676; margin-bottom: 15px; }
+        .btn { display: inline-block; background: #25d366; color: #000; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ZEDEX</h1>
+        <p>المتجر الإلكتروني | Electronic Store</p>
+    </header>
 
-        :root { --bg-primary: #ffffff; --text-primary: #000000; }
-        .dark-mode { --bg-primary: #111111; --text-primary: #ffffff; }
-        body { background-color: var(--bg-primary); color: var(--text-—
+    <section class="hero">
+        <h2>عروض خاصة | Special Offers</h2>
+        <p>اطلب الآن واستفد من أفضل الأسعار</p>
+    </section>
+
+    <div class="products">
+        <div class="product-card">
+            <h3>Stronger With You Intensely</h3>
+            <p class="price">800 جنيه</p>
+            <a href="https://wa.me/201106194349?text=أنا%20مهتم%20بشراء%20Stronger%20With%20You%20Intensely%20بسعر%20800%20جنيه" class="btn">اطلب عبر واتساب</a>
+        </div>
+
+        <div class="product-card">
+            <h3>Dior Sauvage Eau de Parfum</h3>
+            <p class="price">800 جنيه</p>
+            <a href="https://wa.me/201106194349?text=أنا%20مهتم%20بشراء%20Dior%20Sauvage%20بسعر%20800%20جنيه" class="btn">اطلب عبر واتساب</a>
+        </div>
+
+        <div class="product-card">
+            <h3>Purple Heart Diamond</h3>
+            <p class="price">800 جنيه</p>
+            <a href="https://wa.me/201106194349?text=أنا%20مهتم%20بشراء%20Purple%20Heart%20Diamond%20بسعر%20800%20جنيه" class="btn">اطلب عبر واتساب</a>
+        </div>
+    </div>
+</body>
+</html>
