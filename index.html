@@ -52,12 +52,19 @@
         <p class="text-sm text-gray-300 max-w-sm mx-auto">اختر منتجاتك، ضيفها للسلة، وابعت الأوردر مباشرة على الواتساب في ثواني بدون تعقيد.</p>
     </section>
 
-    <!-- Categories -->
-    <nav class="flex justify-center gap-2 mb-6 px-2 overflow-x-auto">
-        <button onclick="filterProducts('all')" class="cat-btn bg-[#CCFF00] text-black font-bold px-4 py-1.5 rounded-full text-sm">الكل</button>
-        <button onclick="filterProducts('perfume')" class="cat-btn bg-gray-800 text-gray-300 font-bold px-4 py-1.5 rounded-full text-sm">✨ عطور</button>
-        <button onclick="filterProducts('clothes')" class="cat-btn bg-gray-800 text-gray-300 font-bold px-4 py-1.5 rounded-full text-sm">👕 ملابس</button>
-        <button onclick="filterProducts('accessory')" class="cat-btn bg-gray-800 text-gray-300 font-bold px-4 py-1.5 rounded-full text-sm">🔗 إكسسوارات</button>
+    <!-- Categories & Search -->
+    <nav class="flex flex-col gap-3 mb-6 px-4">
+        <!-- Search Input -->
+        <div class="w-full">
+            <input type="text" id="searchInput" oninput="searchProducts()" placeholder="🔍 ابحث عن أي منتج بالاسم..." class="w-full bg-gray-900 border border-gray-700 text-white rounded-full px-4 py-2.5 text-sm outline-none focus:border-[#CCFF00] placeholder-gray-500">
+        </div>
+        <!-- Category Buttons -->
+        <div class="flex justify-center gap-2 overflow-x-auto pb-1">
+            <button onclick="filterProducts('all')" class="cat-btn bg-[#CCFF00] text-black font-bold px-4 py-1.5 rounded-full text-sm shrink-0">الكل</button>
+            <button onclick="filterProducts('perfume')" class="cat-btn bg-gray-800 text-gray-300 font-bold px-4 py-1.5 rounded-full text-sm shrink-0">✨ عطور</button>
+            <button onclick="filterProducts('clothes')" class="cat-btn bg-gray-800 text-gray-300 font-bold px-4 py-1.5 rounded-full text-sm shrink-0">👕 ملابس</button>
+            <button onclick="filterProducts('accessory')" class="cat-btn bg-gray-800 text-gray-300 font-bold px-4 py-1.5 rounded-full text-sm shrink-0">🔗 إكسسوارات</button>
+        </div>
     </nav>
 
     <!-- Offers Section -->
@@ -195,6 +202,13 @@
         </div>
     </main>
 
+    <!-- Back to Top Button -->
+    <button onclick="scrollToTop()" id="backToTop" class="fixed bottom-6 left-6 bg-[#CCFF00] text-black p-3 rounded-full shadow-lg hidden z-50 transition-opacity">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+        </svg>
+    </button>
+
     <!-- Footer -->
     <footer class="bg-black text-center p-6 text-gray-500 text-xs border-t border-gray-800">
         <p class="font-bold text-white mb-1">ZEDEX OFFICIAL STORE</p>
@@ -251,6 +265,20 @@
             }
         }
 
+        // Search Products
+        function searchProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                const title = card.querySelector('h4').innerText.toLowerCase();
+                if (title.includes(query)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
         // Shuffle and Filter Products
         function shuffleGrid(containerId) {
             const container = document.getElementById(containerId);
@@ -278,7 +306,24 @@
         // Reset to Home
         function resetToHome() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById('searchInput').value = '';
             filterProducts('all');
+        }
+
+        // Back to Top functionality
+        window.onscroll = function() {
+            const btn = document.getElementById("backToTop");
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btn.classList.add('opacity-100');
+                btn.classList.remove('hidden', 'opacity-0');
+            } else {
+                btn.classList.add('opacity-0');
+                setTimeout(() => { if (btn.classList.contains('opacity-0')) btn.classList.add('hidden'); }, 300);
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         // WhatsApp Ordering
