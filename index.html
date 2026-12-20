@@ -31,11 +31,39 @@
             padding: 20px;
             overflow-y: auto;
         }
+        .santa-badge {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 30;
+            background: rgba(255, 51, 51, 0.9);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 9999px;
+            font-weight: bold;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(255, 51, 51, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
     </style>
 </head>
 <body class="bg-[#111111] text-white">
 
     <canvas id="snowCanvas"></canvas>
+
+    <!-- Santa Badge for New Year -->
+    <div class="santa-badge">
+        <span>🎅</span>
+        <span>عروض رأس السنة من ZEDEX</span>
+    </div>
 
     <header class="flex items-center justify-between p-4 bg-black/80 sticky top-0 z-40 border-b border-gray-800">
         <div onclick="resetToHome()" class="flex items-center gap-3 cursor-pointer">
@@ -343,6 +371,8 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        let animationFrameId;
+
         function openProductDetail(card) {
             const name = card.getAttribute('data-name');
             const price = card.getAttribute('data-price');
@@ -360,11 +390,17 @@
 
             document.getElementById('detail-order-btn').onclick = () => orderProduct(name, price);
             document.getElementById('product-detail-view').style.display = 'block';
+            
+            // Stop snow animation when viewing product details
+            cancelAnimationFrame(animationFrameId);
+
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function closeProductDetail() {
             document.getElementById('product-detail-view').style.display = 'none';
+            // Resume snow animation
+            animateSnow();
         }
 
         function addReview() {
@@ -429,38 +465,56 @@
             constructor() {
                 this.x = Math.random() * canvas.width;
                 this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 2.5 + 1.5;
-                this.speedY = Math.random() * 1 + 0.3;
-                this.speedX = (Math.random() - 0.5) * 0.5;
-                this.opacity = Math.random() * 0.5 + 0.2;
+                this.size = Math.random() * 4 + 2; // Varying flake sizes
+                this.speedY = Math.random() * 0.8 + 0.2;
+                this.speedX = (Math.random() - 0.5) * 0.4;
+                this.opacity = Math.random() * 0.5 + 0.3;
                 this.angle = Math.random() * Math.PI * 2;
-                this.spinSpeed = (Math.random() - 0.5) * 0.02;
+                this.spinSpeed = (Math.random() - 0.5) * 0.03;
+                this.arms = Math.floor(Math.random() * 2) + 6; // 6 or 7 arms for crystal look
             }
             update() {
                 this.y += this.speedY;
                 this.angle += this.spinSpeed;
-                this.x += this.speedX + Math.sin(this.angle) * 0.4;
+                this.x += this.speedX + Math.sin(this.angle) * 0.5;
                 if (this.y > canvas.height) { this.y = -10; this.x = Math.random() * canvas.width; }
-                if (this.x > canvas.width + 10) this.x = -10;
-                else if (this.x < -10) this.x = canvas.width + 10;
+                if (this.x > canvas.width + 20) this.x = -20;
+                else if (this.x < -20) this.x = canvas.width + 20;
             }
             draw() {
                 ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
                 ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
-                ctx.fill();
+                ctx.strokeStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.lineWidth = 1;
+                
+                // Draw crystalline arms
+                for (let i = 0; i < this.arms; i++) {
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(0, this.size);
+                    // Add small side branches
+                    ctx.moveTo(0, this.size * 0.6);
+                    ctx.lineTo(this.size * 0.2, this.size * 0.5);
+                    ctx.moveTo(0, this.size * 0.6);
+                    ctx.lineTo(-this.size * 0.2, this.size * 0.5);
+                    ctx.rotate((Math.PI * 2) / this.arms);
+                }
+                ctx.stroke();
                 ctx.restore();
             }
         }
 
         function initSnow() {
-            particles = Array.from({ length: 40 }, () => new Snowflake());
+            particles = Array.from({ length: 25 }, () => new Snowflake());
         }
         function animateSnow() {
+            if (document.getElementById('product-detail-view').style.display === 'block') {
+                return;
+            }
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             particles.forEach(p => { p.update(); p.draw(); });
-            requestAnimationFrame(animateSnow);
+            animationFrameId = requestAnimationFrame(animateSnow);
         }
         initSnow();
         animateSnow();
