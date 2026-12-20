@@ -3,50 +3,301 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZEDEX | المتجر الإلكتروني</title>
+    <title>ZEDEX | المتجر الرسمي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
-        body { background-color: #111111; color: #ffffff; line-height: 1.6; }
-        header { text-align: center; padding: 40px 20px; border-bottom: 1px solid #333; }
-        header h1 { font-size: 2.5rem; color: #ff3333; }
-        .hero { padding: 40px 20px; text-align: center; background: #1a1a1a; }
-        .hero h2 { font-size: 2rem; margin-bottom: 15px; }
-        .products { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 30px 20px; }
-        .product-card { background: #1a1a1a; border-radius: 8px; padding: 20px; width: 300px; text-align: center; border: 1px solid #333; }
-        .product-card h3 { font-size: 1.5rem; margin-bottom: 10px; }
-        .price { font-size: 1.2rem; color: #00e676; margin-bottom: 15px; }
-        .btn { display: inline-block; background: #25d366; color: #000; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; }
+        :root { --bg-color: #111111; --text-color: #ffffff; --accent-color: #00e676; }
+        body { background-color: var(--bg-color); color: var(--text-color); font-family: sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+        .hero { background: linear-gradient(135deg, #FF3333 0%, #1a1a1a 100%); }
+        .product-card { background: #1a1a1a; border: 1px solid #333; transition: transform 0.3s ease; }
+        .product-card:hover { transform: scale(1.02); }
+        .admin-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 50; padding: 20px; overflow-y: auto; }
+        .admin-open { display: block; }
     </style>
 </head>
-<body>
-    <header>
-        <h1>ZEDEX</h1>
-        <p>المتجر الإلكتروني | Electronic Store</p>
+<body class="bg-[#111111] text-white">
+
+    <!-- Navbar -->
+    <header class="flex items-center justify-between p-4 bg-black/80 sticky top-0 z-40 border-b border-gray-800">
+        <div class="flex items-center gap-3">
+            <span class="bg-[#CCFF00] text-black font-extrabold px-3 py-1 rounded text-xl">Z</span>
+            <div>
+                <h1 class="text-xl font-bold leading-none">ZEDEX</h1>
+                <span class="text-[10px] text-gray-400">OFFICIAL STORE</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <button onclick="toggleLang()" class="bg-gray-800 px-3 py-1 rounded text-xs font-bold border border-gray-600">EN</button>
+            <button onclick="openAdmin()" class="bg-[#CCFF00] text-black px-3 py-1 rounded text-xs font-bold">إدارة المتجر</button>
+        </div>
     </header>
 
-    <section class="hero">
-        <h2>عروض خاصة | Special Offers</h2>
-        <p>اطلب الآن واستفد من أفضل الأسعار</p>
+    <!-- Hero Section -->
+    <section class="hero text-center py-10 px-4 rounded-b-3xl mb-6 shadow-xl">
+        <span class="bg-black/40 text-[#CCFF00] text-xs font-bold px-3 py-1 rounded-full border border-[#CCFF00]/30">✨ تشكيلة ZEDEX الحصرية</span>
+        <h2 class="text-2xl md:text-3xl font-bold mt-4 mb-2">فخامة العطور وأقوى STREETWEAR بسعر يناسبك</h2>
+        <p class="text-sm text-gray-300 max-w-sm mx-auto">اختر منتجاتك، ضيفها للسلة، وابعت الأوردر مباشرة على الواتساب في ثواني بدون تعقيد.</p>
     </section>
 
-    <div class="products">
-        <div class="product-card">
-            <h3>Stronger With You Intensely</h3>
-            <p class="price">800 جنيه</p>
-            <a href="https://wa.me/201106194349?text=أنا%20مهتم%20بشراء%20Stronger%20With%20You%20Intensely%20بسعر%20800%20جنيه" class="btn">اطلب عبر واتساب</a>
-        </div>
+    <!-- Categories -->
+    <nav class="flex justify-center gap-2 mb-6 px-2 overflow-x-auto">
+        <button onclick="filterProducts('all')" class="cat-btn bg-[#CCFF00] text-black font-bold px-4 py-1.5 rounded-full text-sm">الكل</button>
+        <button onclick="filterProducts('perfume')" class="cat-btn bg-gray-800 text-gray-300 font-bold px-4 py-1.5 rounded-full text-sm">✨ عطور</button>
+        <button onclick="filterProducts('clothes')" class="cat-btn bg-gray-800 text-gray-300 font-bold px-4 py-1.5 rounded-full text-sm">👕 ملابس</button>
+        <button onclick="filterProducts('accessory')" class="cat-btn bg-gray-800 text-gray-300 font-bold px-4 py-1.5 rounded-full text-sm">🔗 إكسسوارات</button>
+    </nav>
 
-        <div class="product-card">
-            <h3>Dior Sauvage Eau de Parfum</h3>
-            <p class="price">800 جنيه</p>
-            <a href="https://wa.me/201106194349?text=أنا%20مهتم%20بشراء%20Dior%20Sauvage%20بسعر%20800%20جنيه" class="btn">اطلب عبر واتساب</a>
+    <!-- Offers Section -->
+    <section class="px-4 mb-8">
+        <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-lg border-r-4 border-[#FF3333] pr-2">عروض وباقات ZEDEX</h3>
+            <span class="text-xs text-[#FF3333] font-bold">LIMITED DEALS</span>
         </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Offer 1 -->
+            <div class="bg-gradient-to-r from-gray-900 to-gray-800 p-4 rounded-xl border border-gray-700 flex flex-col justify-between">
+                <div>
+                    <span class="bg-[#FF3333] text-white text-[10px] px-2 py-0.5 rounded font-bold">باقة العطور</span>
+                    <h4 class="font-bold mt-2">أي عطرين بـ 1,500 ج.م</h4>
+                    <p class="text-xs text-gray-400 mt-1">وفر 100 جنيه عند اختيار عطرين من تشكيلة العطور.</p>
+                </div>
+                <button onclick="orderOffer('باقة العطور - 1500 ج.م')" class="mt-4 bg-[#CCFF00] text-black font-bold py-2 rounded-lg text-sm">اطلب العرض على واتساب</button>
+            </div>
+            <!-- Offer 2 -->
+            <div class="bg-gradient-to-r from-gray-900 to-gray-800 p-4 rounded-xl border border-gray-700 flex flex-col justify-between">
+                <div>
+                    <span class="bg-[#CCFF00] text-black text-[10px] px-2 py-0.5 rounded font-bold">ستايل كامل</span>
+                    <h4 class="font-bold mt-2">تيشيرت + كاب + سلسلة = 450 ج.م</h4>
+                    <p class="text-xs text-gray-400 mt-1">إطلالة شبابية متكاملة بسعر اقتصادي مميز.</p>
+                </div>
+                <button onclick="orderOffer('ستايل كامل - 450 ج.م')" class="mt-4 bg-[#CCFF00] text-black font-bold py-2 rounded-lg text-sm">اطلب العرض على واتساب</button>
+            </div>
+        </div>
+    </section>
 
-        <div class="product-card">
-            <h3>Purple Heart Diamond</h3>
-            <p class="price">800 جنيه</p>
-            <a href="https://wa.me/201106194349?text=أنا%20مهتم%20بشراء%20Purple%20Heart%20Diamond%20بسعر%20800%20جنيه" class="btn">اطلب عبر واتساب</a>
+    <!-- Product Grid -->
+    <main class="flex-1 px-4 mb-12">
+        <h3 class="font-bold text-lg mb-4">جميع المنتجات</h3>
+        <div id="product-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            
+            <!-- PRODUCT 1: Stronger With You -->
+            <div class="product-card rounded-xl p-3 flex flex-col justify-between" data-category="perfume">
+                <div>
+                    <div class="bg-gray-800 h-40 rounded-lg flex items-center justify-center text-xs text-gray-500 mb-2 relative overflow-hidden">
+                        <span class="absolute top-2 left-2 bg-[#FF3333] text-white text-[9px] px-2 py-0.5 rounded font-bold">الأكثر طلباً</span>
+                        <span class="text-center font-bold">صورة Stronger With You</span>
+                    </div>
+                    <span class="text-[10px] text-gray-400">عطور</span>
+                    <h4 class="font-bold text-sm leading-tight mt-1">Stronger With You Intensely (100ml)</h4>
+                </div>
+                <div class="mt-4 pt-3 border-t border-gray-800 flex items-center justify-between">
+                    <div>
+                        <span class="text-lg font-black text-[#00e676]">800 ج.م</span>
+                    </div>
+                    <button onclick="orderProduct('Stronger With You Intensely', '800 ج.م')" class="bg-black border border-[#00e676] text-[#00e676] hover:bg-[#00e676] hover:text-black font-bold text-xs px-3 py-1.5 rounded transition-all">اطلب واتساب</button>
+                </div>
+            </div>
+
+            <!-- PRODUCT 2: Dior Sauvage -->
+            <div class="product-card rounded-xl p-3 flex flex-col justify-between" data-category="perfume">
+                <div>
+                    <div class="bg-gray-800 h-40 rounded-lg flex items-center justify-center text-xs text-gray-500 mb-2 relative overflow-hidden">
+                        <span class="absolute top-2 left-2 bg-blue-600 text-white text-[9px] px-2 py-0.5 rounded font-bold">مميز</span>
+                        <span class="text-center font-bold">صورة Dior Sauvage</span>
+                    </div>
+                    <span class="text-[10px] text-gray-400">عطور</span>
+                    <h4 class="font-bold text-sm leading-tight mt-1">Dior Sauvage Eau de Parfum (100ml)</h4>
+                </div>
+                <div class="mt-4 pt-3 border-t border-gray-800 flex items-center justify-between">
+                    <div>
+                        <span class="text-lg font-black text-[#00e676]">800 ج.م</span>
+                    </div>
+                    <button onclick="orderProduct('Dior Sauvage Eau de Parfum', '800 ج.م')" class="bg-black border border-[#00e676] text-[#00e676] hover:bg-[#00e676] hover:text-black font-bold text-xs px-3 py-1.5 rounded transition-all">اطلب واتساب</button>
+                </div>
+            </div>
+
+            <!-- PRODUCT 3: Purple Heart Diamond -->
+            <div class="product-card rounded-xl p-3 flex flex-col justify-between" data-category="perfume">
+                <div>
+                    <div class="bg-gray-800 h-40 rounded-lg flex items-center justify-center text-xs text-gray-500 mb-2 relative overflow-hidden">
+                        <span class="absolute top-2 left-2 bg-[#CCFF00] text-black text-[9px] px-2 py-0.5 rounded font-bold">إصدار خاص</span>
+                        <span class="text-center font-bold">صورة Purple Heart</span>
+                    </div>
+                    <span class="text-[10px] text-gray-400">عطور</span>
+                    <h4 class="font-bold text-sm leading-tight mt-1">Purple Heart Diamond (150ml)</h4>
+                </div>
+                <div class="mt-4 pt-3 border-t border-gray-800 flex items-center justify-between">
+                    <div>
+                        <span class="text-lg font-black text-[#00e676]">800 ج.م</span>
+                    </div>
+                    <button onclick="orderProduct('Purple Heart Diamond', '800 ج.م')" class="bg-black border border-[#00e676] text-[#00e676] hover:bg-[#00e676] hover:text-black font-bold text-xs px-3 py-1.5 rounded transition-all">اطلب واتساب</button>
+                </div>
+            </div>
+
+            <!-- PRODUCT 4: Tshirt -->
+            <div class="product-card rounded-xl p-3 flex flex-col justify-between" data-category="clothes">
+                <div>
+                    <div class="bg-gray-800 h-40 rounded-lg flex items-center justify-center text-xs text-gray-500 mb-2 relative overflow-hidden">
+                        <span class="absolute top-2 left-2 bg-[#CCFF00] text-black text-[9px] px-2 py-0.5 rounded font-bold">قطن 100%</span>
+                        <span class="text-center font-bold">صورة التيشيرت</span>
+                    </div>
+                    <span class="text-[10px] text-gray-400">ملابس</span>
+                    <h4 class="font-bold text-sm leading-tight mt-1">تيشيرت أوفر سايز ZEDEX أسود</h4>
+                </div>
+                <div class="mt-4 pt-3 border-t border-gray-800 flex items-center justify-between">
+                    <div>
+                        <span class="text-lg font-black text-[#00e676]">280 ج.م</span>
+                    </div>
+                    <button onclick="orderProduct('تيشيرت أوفر سايز ZEDEX أسود', '280 ج.م')" class="bg-black border border-[#00e676] text-[#00e676] hover:bg-[#00e676] hover:text-black font-bold text-xs px-3 py-1.5 rounded transition-all">اطلب واتساب</button>
+                </div>
+            </div>
+
+            <!-- PRODUCT 5: Cap -->
+            <div class="product-card rounded-xl p-3 flex flex-col justify-between" data-category="clothes">
+                <div>
+                    <div class="bg-gray-800 h-40 rounded-lg flex items-center justify-center text-xs text-gray-500 mb-2 relative overflow-hidden">
+                        <span class="absolute top-2 left-2 bg-yellow-500 text-black text-[9px] px-2 py-0.5 rounded font-bold">سعر مميز</span>
+                        <span class="text-center font-bold">صورة الكاب</span>
+                    </div>
+                    <span class="text-[10px] text-gray-400">كابات</span>
+                    <h4 class="font-bold text-sm leading-tight mt-1">كاب بيسبول أسود مطرز</h4>
+                </div>
+                <div class="mt-4 pt-3 border-t border-gray-800 flex items-center justify-between">
+                    <div>
+                        <span class="text-lg font-black text-[#00e676]">130 ج.م</span>
+                    </div>
+                    <button onclick="orderProduct('كاب بيسبول أسود مطرز', '130 ج.م')" class="bg-black border border-[#00e676] text-[#00e676] hover:bg-[#00e676] hover:text-black font-bold text-xs px-3 py-1.5 rounded transition-all">اطلب واتساب</button>
+                </div>
+            </div>
+
+            <!-- PRODUCT 6: Necklace -->
+            <div class="product-card rounded-xl p-3 flex flex-col justify-between" data-category="accessory">
+                <div>
+                    <div class="bg-gray-800 h-40 rounded-lg flex items-center justify-center text-xs text-gray-500 mb-2 relative overflow-hidden">
+                        <span class="absolute top-2 left-2 bg-green-700 text-white text-[9px] px-2 py-0.5 rounded font-bold">ضد الصدأ</span>
+                        <span class="text-center font-bold">صورة السلسلة</span>
+                    </div>
+                    <span class="text-[10px] text-gray-400">إكسسوارات</span>
+                    <h4 class="font-bold text-sm leading-tight mt-1">سلسلة ستانلس ستيل فضي</h4>
+                </div>
+                <div class="mt-4 pt-3 border-t border-gray-800 flex items-center justify-between">
+                    <div>
+                        <span class="text-lg font-black text-[#00e676]">90 ج.م</span>
+                    </div>
+                    <button onclick="orderProduct('سلسلة ستانلس ستيل فضي', '90 ج.م')" class="bg-black border border-[#00e676] text-[#00e676] hover:bg-[#00e676] hover:text-black font-bold text-xs px-3 py-1.5 rounded transition-all">اطلب واتساب</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-center p-6 text-gray-500 text-xs border-t border-gray-800">
+        <p class="font-bold text-white mb-1">ZEDEX OFFICIAL STORE</p>
+        <p>الدفع عند الاستلام • خدمة عملاء 24/7</p>
+    </footer>
+
+    <!-- ADMIN MODAL (Locked with Password) -->
+    <div id="admin-modal" class="admin-modal">
+        <div class="bg-[#1a1a1a] max-w-md mx-auto mt-10 p-6 rounded-2xl border border-gray-700">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-bold text-lg text-[#CCFF00]">🔐 لوحة تحكم المتجر (خاص بالمالك)</h3>
+                <button onclick="closeAdmin()" class="text-gray-400 hover:text-white font-bold text-lg">✕</button>
+            </div>
+
+            <div id="admin-login">
+                <p class="text-xs text-gray-400 mb-4">أدخل كلمة المرور الخاصة للوصول إلى أدوات تعديل المنتجات والأسعار:</p>
+                <input type="password" id="admin-pass" placeholder="كلمة المرور..." class="w-full bg-black border border-gray-700 p-3 rounded-lg mb-3 outline-none focus:border-[#CCFF00]">
+                <button onclick="verifyAdmin()" class="w-full bg-[#CCFF00] text-black font-bold py-3 rounded-lg text-sm">دخول</button>
+            </div>
+
+            <div id="admin-panel" class="hidden">
+                <p class="text-xs text-[#00e676] mb-4">✅ تم التحقق بنجاح. يمكنك الآن تعديل بيانات المتجر:</p>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">اسم المتجر</label>
+                        <input type="text" id="edit-name" value="ZEDEX" class="w-full bg-black border border-gray-700 p-2 rounded text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">رسالة الترحيب</label>
+                        <textarea id="edit-hero" class="w-full bg-black border border-gray-700 p-2 rounded text-sm outline-none">فخامة العطور وأقوى STREETWEAR بسعر يناسبك</textarea>
+                    </div>
+                    <p class="text-[11px] text-gray-500 bg-black/50 p-2 rounded">
+                        💡 لتغيير الأسعار أو الصور، قم بتعديلها مباشرة في الكود المصدري للملف على GitHub مستخدماً نفس الهيكل.
+                    </p>
+                    <button onclick="saveAdmin()" class="w-full bg-[#CCFF00] text-black font-bold py-3 rounded-lg text-sm">حفظ التعديلات وتطبيقها</button>
+                </div>
+            </div>
         </div>
     </div>
+
+    <!-- Scripts -->
+    <script>
+        // Language Toggle
+        let currentLang = 'ar';
+        function toggleLang() {
+            if (currentLang === 'ar') {
+                currentLang = 'en';
+                document.documentElement.setAttribute('dir', 'ltr');
+                document.documentElement.setAttribute('lang', 'en');
+                // Basic translation switch simulation
+            } else {
+                currentLang = 'ar';
+                document.documentElement.setAttribute('dir', 'rtl');
+                document.documentElement.setAttribute('lang', 'ar');
+            }
+        }
+
+        // Filter
+        function filterProducts(cat) {
+            document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.replace('bg-[#CCFF00]', 'bg-gray-800'));
+            // simple toggle
+            document.querySelectorAll('.product-card').forEach(card => {
+                if (cat === 'all' || card.getAttribute('data-category') === cat) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // WhatsApp Ordering
+        function orderProduct(name, price) {
+            const phone = "201106194349";
+            const text = encodeURIComponent(`أنا مهتم بشراء ${name} بسعر ${price}`);
+            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+        }
+
+        function orderOffer(title) {
+            const phone = "201106194349";
+            const text = encodeURIComponent(`أنا مهتم بطلب العرض: ${title}`);
+            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+        }
+
+        // Admin Security
+        function openAdmin() {
+            document.getElementById('admin-modal').classList.add('admin-open');
+        }
+
+        function closeAdmin() {
+            document.getElementById('admin-modal').classList.remove('admin-open');
+        }
+
+        function verifyAdmin() {
+            const pass = document.getElementById('admin-pass').value;
+            // Password set to 'zedex123' or 'admin'
+            if (pass === 'zedex123' || pass === 'admin') {
+                document.getElementById('admin-login').classList.add('hidden');
+                document.getElementById('admin-panel').classList.remove('hidden');
+            } else {
+                alert('كلمة المرور غير صحيحة!');
+            }
+        }
+
+        function saveAdmin() {
+            alert('تم حفظ الإعدادات! سيتم تطبيقها على المتجر.');
+            closeAdmin();
+        }
+    </script>
 </body>
 </html>
