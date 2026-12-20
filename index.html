@@ -22,7 +22,7 @@
             pointer-events: none;
             z-index: 20;
         }
-        #product-detail-view {
+        #product-detail-view, #trending-view {
             display: none;
             position: fixed;
             inset: 0;
@@ -65,6 +65,7 @@
         <span>عروض رأس السنة من ZEDEX</span>
     </div>
 
+    <!-- Navbar -->
     <header class="flex items-center justify-between p-4 bg-black/80 sticky top-0 z-40 border-b border-gray-800">
         <div onclick="resetToHome()" class="flex items-center gap-3 cursor-pointer">
             <span class="bg-[#CCFF00] text-black font-extrabold px-3 py-1 rounded text-xl">Z</span>
@@ -74,61 +75,93 @@
             </div>
         </div>
         <div class="flex items-center gap-2">
+            <!-- Trending Button in Header -->
+            <button onclick="openTrending()" class="bg-[#FF3333] hover:bg-red-700 text-white font-bold px-3 py-1.5 rounded text-xs transition-colors flex items-center gap-1">
+                <span>🔥</span> التريند
+            </button>
             <button onclick="toggleLang()" class="bg-gray-800 px-3 py-1 rounded text-xs font-bold border border-gray-600">EN</button>
             <button onclick="openAdmin()" class="bg-[#CCFF00] text-black px-3 py-1 rounded text-xs font-bold">إدارة المتجر</button>
         </div>
     </header>
 
+    <!-- Hero Section -->
     <section class="hero text-center py-10 px-4 rounded-b-3xl mb-6 shadow-xl">
         <span class="bg-black/40 text-[#CCFF00] text-xs font-bold px-3 py-1 rounded-full border border-[#CCFF00]/30">✨ تشكيلة ZEDEX الحصرية</span>
         <h2 class="text-2xl md:text-3xl font-bold mt-4 mb-2">فخامة العطور وأقوى STREETWEAR بسعر يناسبك</h2>
         <p class="text-sm text-gray-300 max-w-sm mx-auto">اختر منتجاتك، ضيفها للسلة، وابعت الأوردر مباشرة على الواتساب في ثواني بدون تعقيد.</p>
     </section>
 
+    <!-- Categories & Search -->
     <nav class="flex flex-col gap-3 mb-6 px-4">
+        <!-- Search Input -->
         <div class="w-full">
-            <input type="text" id="searchInput" oninput="searchProducts()" placeholder="🔍 ابحث عن أي منتج بالاسم..." class="w-full bg-gray-900 border border-gray-700 text-white rounded-full px-4 py-2.5 text-sm outline-none focus:border-[#CCFF00] placeholder-gray-500">
+            <input type="text" id="searchInput" oninput="searchProducts()" placeholder="🔍 ابحث عن أي منتج بالاسم أو الوصف..." class="w-full bg-gray-900 border border-gray-700 text-white rounded-full px-4 py-2.5 text-sm outline-none focus:border-[#CCFF00] placeholder-gray-500">
         </div>
+        <!-- Category Buttons -->
         <div class="flex justify-center gap-2 overflow-x-auto pb-1">
             <button onclick="filterProducts('all')" class="cat-btn bg-[#CCFF00] text-black font-bold px-4 py-1.5 rounded-full text-sm shrink-0">الكل</button>
-            <button onclick="filterProducts('perfume')" class="cat-btn bg-gray-800 text-gray-300 font-bold px-4 py-1.5 rounded-full text-sm shrink-0">✨ عطور</button>
-            <button onclick="filterProducts('clothes')" class="cat-btn bg-gray-800 text-gray-300 font-bold px-4 py-1.5 rounded-full text-sm shrink-0">👕 ملابس</button>
+            <button onclick="filterProducts('men')" class="cat-btn bg-gray-800 text-gray-300 font-bold px-4 py-1.5 rounded-full text-sm shrink-0">👨 رجالي</button>
+            <button onclick="filterProducts('women')" class="cat-btn bg-gray-800 text-gray-300 font-bold px-4 py-1.5 rounded-full text-sm shrink-0">👩 نسائي</button>
             <button onclick="filterProducts('accessory')" class="cat-btn bg-gray-800 text-gray-300 font-bold px-4 py-1.5 rounded-full text-sm shrink-0">🔗 إكسسوارات</button>
+            <button onclick="filterProducts('makeup')" class="cat-btn bg-gray-800 text-gray-300 font-bold px-4 py-1.5 rounded-full text-sm shrink-0">💄 مكياج</button>
         </div>
     </nav>
 
+    <!-- Mystery Box Section -->
     <section class="px-4 mb-8">
-        <div class="flex items-center justify-between mb-3">
-            <h3 class="font-bold text-lg border-r-4 border-[#FF3333] pr-2">عروض وباقات ZEDEX</h3>
-            <span class="text-xs text-[#FF3333] font-bold">LIMITED DEALS</span>
-        </div>
-        <div class="bg-gradient-to-r from-gray-900 to-gray-800 p-4 rounded-xl border border-gray-700 flex flex-col justify-between max-w-lg">
-            <div>
-                <span class="bg-[#FF3333] text-white text-[10px] px-2 py-0.5 rounded font-bold">باقة العطور</span>
-                <h4 class="font-bold mt-2">اختر أي عطرين من التشكيلة</h4>
-                <p class="text-xs text-gray-400 mt-1">تختلف الأسعار حسب نوع العطر المختار (تبدأ من 600 ج.م).</p>
+        <div class="bg-gradient-to-r from-purple-900 to-indigo-950 p-6 rounded-2xl border border-purple-500/30 shadow-lg">
+            <div class="flex items-center gap-2 mb-2">
+                <span class="text-2xl">🎁</span>
+                <h3 class="text-xl font-bold text-white">صندوق الغموض (Mystery Box)</h3>
             </div>
-            <button onclick="orderOffer('باقة العطور - تفصيل عبر الواتساب')" class="mt-4 bg-[#CCFF00] text-black font-bold py-2 rounded-lg text-sm">اطلب العرض على واتساب</button>
+            <p class="text-xs text-gray-300 mb-4">اختر الصنف والميزانية، وسنختار لك تشكيلة مفاجأة مميزة بقيمتها!</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1 font-bold">التصنيف:</label>
+                    <select id="mb-category" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-2.5 text-sm text-white outline-none">
+                        <option value="عطور">عطور</option>
+                        <option value="إكسسوارات">إكسسوارات</option>
+                        <option value="ميكس (عطور وإكسسوارات)">ميكس (عطور وإكسسوارات)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1 font-bold">الميزانية (ج.م):</label>
+                    <input type="range" id="mb-budget" min="300" max="1500" step="100" value="500" class="w-full accent-[#CCFF00]" oninput="document.getElementById('budget-val').innerText = this.value">
+                    <div class="flex justify-between text-xs text-gray-400 mt-1">
+                        <span>300 ج.م</span>
+                        <span id="budget-val" class="font-bold text-[#CCFF00]">500</span><span>ج.م</span>
+                        <span>1500 ج.م</span>
+                    </div>
+                </div>
+            </div>
+            <button onclick="orderMysteryBox()" class="w-full bg-[#CCFF00] text-black font-bold py-3 rounded-xl text-sm hover:bg-lime-400 transition-colors">اطلب صندوق الغموض الآن</button>
         </div>
     </section>
 
+    <!-- Product Grid -->
     <main class="flex-1 px-4 mb-12">
         <h3 class="font-bold text-lg mb-4">جميع المنتجات</h3>
         <div id="product-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4">
 
-            <div class="product-card rounded-xl p-3 flex flex-col justify-between cursor-pointer"
-                 data-category="perfume"
-                 data-name="Stronger With You Intensely (100ml)"
-                 data-price="800 ج.م"
-                 data-desc="عطر فخم وجذاب، يجمع بين نفحات التوابل والفانيليا ليمنحك ثقة تدوم طويلاً. مناسب للمناسبات والسهرات."
-                 data-rating="4">
+            <!-- PRODUCT 1: Stronger With You -->
+            <div class="product-card rounded-xl p-3 flex flex-col justify-between cursor-pointer" 
+                 data-category="men" 
+                 data-name="Stronger With You Intensely (100ml)" 
+                 data-price="800 ج.م" 
+                 data-desc="عطر فخم وجذاب، يجمع بين نفحات التوابل والفانيليا ليمنحك ثقة تدوم طويلاً. مناسب للمناسبات والسهرات." 
+                 data-rating="4.5"
+                 data-has-sizes="false">
                 <div onclick="openProductDetail(this.parentElement)">
                     <div class="bg-gray-800 h-40 rounded-lg flex items-center justify-center text-xs text-gray-500 mb-2 relative overflow-hidden">
                         <span class="absolute top-2 left-2 bg-[#FF3333] text-white text-[9px] px-2 py-0.5 rounded font-bold">الأكثر طلباً</span>
-                        <span class="text-center font-bold">صورة Stronger With You</span>
+                        <img src="https://res.cloudinary.com/yjc4zzwr/image/upload/f_auto,q_auto/IMG_4589" alt="Stronger With You" class="w-full h-full object-cover">
                     </div>
-                    <span class="text-[10px] text-gray-400">عطور</span>
+                    <span class="text-[10px] text-gray-400">عطور رجالي</span>
                     <h4 class="font-bold text-sm leading-tight mt-1">Stronger With You Intensely (100ml)</h4>
+                    <div class="flex items-center gap-1 mt-1 text-yellow-500 text-xs">
+                        <span>★★★★</span>
+                    </div>
                 </div>
                 <div class="mt-4 pt-3 border-t border-gray-800 flex items-center justify-between">
                     <span class="text-lg font-black text-[#00e676]">800 ج.م</span>
@@ -136,19 +169,24 @@
                 </div>
             </div>
 
-            <div class="product-card rounded-xl p-3 flex flex-col justify-between cursor-pointer"
-                 data-category="perfume"
-                 data-name="Dior Sauvage Eau de Parfum (100ml)"
-                 data-price="800 ج.م"
-                 data-desc="عطر ذكوري كلاسيكي بلمسة عصرية، يجمع بين الانتعاش والغموض."
-                 data-rating="5">
+            <!-- PRODUCT 2: Dior Sauvage -->
+            <div class="product-card rounded-xl p-3 flex flex-col justify-between cursor-pointer" 
+                 data-category="men" 
+                 data-name="Dior Sauvage Eau de Parfum (100ml)" 
+                 data-price="800 ج.م" 
+                 data-desc="عطر ذكوري كلاسيكي بلمسة عصرية، يجمع بين الانتعاش والغموض." 
+                 data-rating="5"
+                 data-has-sizes="false">
                 <div onclick="openProductDetail(this.parentElement)">
                     <div class="bg-gray-800 h-40 rounded-lg flex items-center justify-center text-xs text-gray-500 mb-2 relative overflow-hidden">
                         <span class="absolute top-2 left-2 bg-blue-600 text-white text-[9px] px-2 py-0.5 rounded font-bold">مميز</span>
-                        <span class="text-center font-bold">صورة Dior Sauvage</span>
+                        <img src="https://res.cloudinary.com/yjc4zzwr/image/upload/f_auto,q_auto/IMG_4590" alt="Dior Sauvage" class="w-full h-full object-cover">
                     </div>
-                    <span class="text-[10px] text-gray-400">عطور</span>
+                    <span class="text-[10px] text-gray-400">عطور رجالي</span>
                     <h4 class="font-bold text-sm leading-tight mt-1">Dior Sauvage Eau de Parfum (100ml)</h4>
+                    <div class="flex items-center gap-1 mt-1 text-yellow-500 text-xs">
+                        <span>★★★★★</span>
+                    </div>
                 </div>
                 <div class="mt-4 pt-3 border-t border-gray-800 flex items-center justify-between">
                     <span class="text-lg font-black text-[#00e676]">800 ج.م</span>
@@ -156,19 +194,24 @@
                 </div>
             </div>
 
-            <div class="product-card rounded-xl p-3 flex flex-col justify-between cursor-pointer"
-                 data-category="perfume"
-                 data-name="Purple Heart Diamond (150ml)"
-                 data-price="800 ج.م"
-                 data-desc="إصدار خاص وحصري، رائحة فريدة وقوية تأسر الحواس."
-                 data-rating="4">
+            <!-- PRODUCT 3: Purple Heart Diamond -->
+            <div class="product-card rounded-xl p-3 flex flex-col justify-between cursor-pointer" 
+                 data-category="women" 
+                 data-name="Purple Heart Diamond (150ml)" 
+                 data-price="800 ج.م" 
+                 data-desc="إصدار خاص وحصري، رائحة فريدة وقوية تأسر الحواس." 
+                 data-rating="4"
+                 data-has-sizes="false">
                 <div onclick="openProductDetail(this.parentElement)">
                     <div class="bg-gray-800 h-40 rounded-lg flex items-center justify-center text-xs text-gray-500 mb-2 relative overflow-hidden">
                         <span class="absolute top-2 left-2 bg-[#CCFF00] text-black text-[9px] px-2 py-0.5 rounded font-bold">إصدار خاص</span>
-                        <span class="text-center font-bold">صورة Purple Heart</span>
+                        <img src="https://res.cloudinary.com/yjc4zzwr/image/upload/f_auto,q_auto/IMG_4591" alt="Purple Heart" class="w-full h-full object-cover">
                     </div>
-                    <span class="text-[10px] text-gray-400">عطور</span>
+                    <span class="text-[10px] text-gray-400">عطور نسائي</span>
                     <h4 class="font-bold text-sm leading-tight mt-1">Purple Heart Diamond (150ml)</h4>
+                    <div class="flex items-center gap-1 mt-1 text-yellow-500 text-xs">
+                        <span>★★★★</span>
+                    </div>
                 </div>
                 <div class="mt-4 pt-3 border-t border-gray-800 flex items-center justify-between">
                     <span class="text-lg font-black text-[#00e676]">800 ج.م</span>
@@ -176,162 +219,102 @@
                 </div>
             </div>
 
-            <div class="product-card rounded-xl p-3 flex flex-col justify-between cursor-pointer"
-                 data-category="clothes"
-                 data-name="تيشيرت أوفر سايز ZEDEX أسود"
-                 data-price="280 ج.م"
-                 data-desc="تيشيرت بقصة أوفر سايز مريحة، قطن 100% عالي الجودة مع طباعة متينة."
-                 data-rating="5">
+            <!-- PRODUCT 4: Accessories (Merged with 3 options/colors) -->
+            <div class="product-card rounded-xl p-3 flex flex-col justify-between cursor-pointer" 
+                 data-category="accessory" 
+                 data-name="تشكيلة إكسسوارات ZEDEX" 
+                 data-price="150 ج.م" 
+                 data-desc="إكسسوارات عصرية ومتنوعة بتصاميم مميزة. اختر اللون أو التصميم المفضل لك عند الطلب." 
+                 data-rating="4.5"
+                 data-has-sizes="true"
+                 data-is-pants="false">
                 <div onclick="openProductDetail(this.parentElement)">
                     <div class="bg-gray-800 h-40 rounded-lg flex items-center justify-center text-xs text-gray-500 mb-2 relative overflow-hidden">
-                        <span class="absolute top-2 left-2 bg-[#CCFF00] text-black text-[9px] px-2 py-0.5 rounded font-bold">قطن 100%</span>
-                        <span class="text-center font-bold">صورة التيشيرت</span>
-                    </div>
-                    <span class="text-[10px] text-gray-400">ملابس</span>
-                    <h4 class="font-bold text-sm leading-tight mt-1">تيشيرت أوفر سايز ZEDEX أسود</h4>
-                </div>
-                <div class="mt-4 pt-3 border-t border-gray-800 flex items-center justify-between">
-                    <span class="text-lg font-black text-[#00e676]">280 ج.م</span>
-                    <button onclick="orderProduct('تيشيرت أوفر سايز ZEDEX أسود', '280 ج.م')" class="bg-black border border-[#00e676] text-[#00e676] hover:bg-[#00e676] hover:text-black font-bold text-xs px-3 py-1.5 rounded transition-all">اطلب واتساب</button>
-                </div>
-            </div>
-
-            <div class="product-card rounded-xl p-3 flex flex-col justify-between cursor-pointer"
-                 data-category="clothes"
-                 data-name="كاب بيسبول أسود مطرز"
-                 data-price="130 ج.م"
-                 data-desc="كاب كلاسيكي بتطريز أنيق وخامة متينة."
-                 data-rating="4">
-                <div onclick="openProductDetail(this.parentElement)">
-                    <div class="bg-gray-800 h-40 rounded-lg flex items-center justify-center text-xs text-gray-500 mb-2 relative overflow-hidden">
-                        <span class="absolute top-2 left-2 bg-yellow-500 text-black text-[9px] px-2 py-0.5 rounded font-bold">سعر مميز</span>
-                        <span class="text-center font-bold">صورة الكاب</span>
-                    </div>
-                    <span class="text-[10px] text-gray-400">كابات</span>
-                    <h4 class="font-bold text-sm leading-tight mt-1">كاب بيسبول أسود مطرز</h4>
-                </div>
-                <div class="mt-4 pt-3 border-t border-gray-800 flex items-center justify-between">
-                    <span class="text-lg font-black text-[#00e676]">130 ج.م</span>
-                    <button onclick="orderProduct('كاب بيسبول أسود مطرز', '130 ج.م')" class="bg-black border border-[#00e676] text-[#00e676] hover:bg-[#00e676] hover:text-black font-bold text-xs px-3 py-1.5 rounded transition-all">اطلب واتساب</button>
-                </div>
-            </div>
-
-            <div class="product-card rounded-xl p-3 flex flex-col justify-between cursor-pointer"
-                 data-category="accessory"
-                 data-name="سلسلة ستانلس ستيل فضي"
-                 data-price="90 ج.م"
-                 data-desc="سلسلة ستانلس ستيل مقاومة للصدأ، تصميم بسيط وعصري."
-                 data-rating="5">
-                <div onclick="openProductDetail(this.parentElement)">
-                    <div class="bg-gray-800 h-40 rounded-lg flex items-center justify-center text-xs text-gray-500 mb-2 relative overflow-hidden">
-                        <span class="absolute top-2 left-2 bg-green-700 text-white text-[9px] px-2 py-0.5 rounded font-bold">ضد الصدأ</span>
-                        <span class="text-center font-bold">صورة السلسلة</span>
+                        <span class="absolute top-2 left-2 bg-green-700 text-white text-[9px] px-2 py-0.5 rounded font-bold">متعدد الألوان</span>
+                        <img src="https://res.cloudinary.com/yjc4zzwr/image/upload/f_auto,q_auto/temp_image_6A7ECABA-54D2-4024-92C6-13E3D6651CA6" alt="Accessory" class="w-full h-full object-cover">
                     </div>
                     <span class="text-[10px] text-gray-400">إكسسوارات</span>
-                    <h4 class="font-bold text-sm leading-tight mt-1">سلسلة ستانلس ستيل فضي</h4>
+                    <h4 class="font-bold text-sm leading-tight mt-1">تشكيلة إكسسوارات ZEDEX</h4>
+                    <div class="flex items-center gap-1 mt-1 text-yellow-500 text-xs">
+                        <span>★★★★</span>
+                    </div>
                 </div>
                 <div class="mt-4 pt-3 border-t border-gray-800 flex items-center justify-between">
-                    <span class="text-lg font-black text-[#00e676]">90 ج.م</span>
-                    <button onclick="orderProduct('سلسلة ستانلس ستيل فضي', '90 ج.م')" class="bg-black border border-[#00e676] text-[#00e676] hover:bg-[#00e676] hover:text-black font-bold text-xs px-3 py-1.5 rounded transition-all">اطلب واتساب</button>
+                    <span class="text-lg font-black text-[#00e676]">150 ج.م</span>
+                    <button onclick="orderProduct('تشكيلة إكسسوارات ZEDEX', '150 ج.م')" class="bg-black border border-[#00e676] text-[#00e676] hover:bg-[#00e676] hover:text-black font-bold text-xs px-3 py-1.5 rounded transition-all">اطلب واتساب</button>
                 </div>
             </div>
 
         </div>
     </main>
 
+    <!-- PRODUCT DETAIL VIEW -->
     <div id="product-detail-view">
         <div class="max-w-2xl mx-auto">
-            <button onclick="closeProductDetail()" class="bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-lg text-sm text-gray-300 mb-6">← العودة للمتجر</button>
+            <button onclick="closeProductDetail()" class="bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-lg text-sm text-gray-300 mb-6 font-bold">← العودة للمتجر</button>
             <div class="bg-[#1a1a1a] p-6 rounded-2xl border border-gray-800">
-                <div id="detail-image" class="bg-gray-800 h-64 rounded-xl flex items-center justify-center text-gray-500 font-bold mb-6 text-xl">صورة المنتج</div>
+                <div id="detail-image" class="bg-gray-800 h-64 rounded-xl flex items-center justify-center text-gray-500 font-bold mb-6 text-xl overflow-hidden">
+                    صورة المنتج
+                </div>
                 <h2 id="detail-title" class="text-2xl font-bold mb-2"></h2>
                 <p id="detail-price" class="text-2xl font-bold text-[#00e676] mb-4"></p>
                 <div id="detail-rating" class="flex gap-1 text-yellow-500 mb-4"></div>
                 <p id="detail-description" class="text-sm text-gray-300 leading-relaxed mb-6 border-b border-gray-800 pb-6"></p>
-                <button id="detail-order-btn" class="w-full bg-[#CCFF00] text-black font-bold py-3 rounded-lg text-base mb-8">اطلب الآن عبر واتساب</button>
+                
+                <!-- Size Selector (or Color Selector) -->
+                <div id="size-selector-container" class="mb-4 hidden">
+                    <label class="block text-xs text-gray-400 mb-2 font-bold" id="selector-label">اختر اللون / المقاس:</label>
+                    <div id="size-options" class="flex gap-2"></div>
+                </div>
 
-                <div class="border-t border-gray-800 pt-6">
-                    <h3 class="font-bold text-lg mb-4">آراء العملاء</h3>
-                    <div class="mb-6 bg-black/40 p-4 rounded-xl">
-                        <h4 class="text-xs text-gray-400 mb-2 font-bold">أضف تقييمك:</h4>
-                        <input type="text" id="review-name" placeholder="اسمك..." class="w-full bg-gray-900 border border-gray-700 p-2 rounded text-xs mb-2 outline-none focus:border-[#CCFF00]">
-                        <textarea id="review-comment" placeholder="رأيك في المنتج..." class="w-full bg-gray-900 border border-gray-700 p-2 rounded text-xs mb-2 outline-none focus:border-[#CCFF00]"></textarea>
-                        <button onclick="addReview()" class="bg-gray-800 hover:bg-gray-700 text-white font-bold py-1.5 px-4 rounded text-xs">نشر التقييم</button>
-                    </div>
-                    <div id="detail-reviews" class="space-y-4">
-                        <div class="bg-gray-900 p-3 rounded-lg border border-gray-800">
-                            <div class="flex justify-between text-xs text-gray-400 mb-1">
-                                <span class="font-bold text-white">أحمد محمد</span>
-                                <span>★★★★★</span>
-                            </div>
-                            <p class="text-xs text-gray-300">منتج ممتاز جداً والخامة زي الوصف بالظبط، والتوصيل سريع.</p>
-                        </div>
+                <!-- Quantity Selector -->
+                <div class="mb-6">
+                    <label class="block text-xs text-gray-400 mb-2 font-bold">الكمية:</label>
+                    <div class="flex items-center gap-2">
+                        <button onclick="changeQuantity(-1)" class="bg-gray-800 px-3 py-1 rounded-lg text-lg font-bold>-</button>
+                        <span id="detail-quantity" class="w-10 text-center font-bold">1</span>
+                        <button onclick="changeQuantity(1)" class="bg-gray-800 px-3 py-1 rounded-lg text-lg font-bold">+</button>
                     </div>
                 </div>
+
+                <!-- Action Button -->
+                <button id="detail-order-btn" class="w-full bg-[#CCFF00] text-black font-bold py-3 rounded-lg text-base mb-8">اطلب الآن عبر واتساب</button>
             </div>
         </div>
     </div>
 
-    <button onclick="scrollToTop()" id="backToTop" class="fixed bottom-6 left-6 bg-[#CCFF00] text-black p-3 rounded-full shadow-lg hidden z-50 transition-opacity">↑</button>
+    <!-- TRENDING VIEW -->
+    <div id="trending-view">
+        <div class="max-w-6xl mx-auto">
+            <button onclick="closeTrending()" class="bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-lg text-sm text-gray-300 mb-6 font-bold flex items-center gap-2">
+                <span>← العودة للمتجر</span>
+            </button>
+            <div class="text-center mb-8">
+                <span class="bg-[#FF3333] text-white text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider">🔥 الأكثر طلباً ومتابعة</span>
+                <h2 class="text-3xl font-bold mt-2">تريندات ZEDEX حالياً</h2>
+            </div>
+            <div id="trending-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+        </div>
+    </div>
 
     <footer class="bg-black text-center p-6 text-gray-500 text-xs border-t border-gray-800">
         <p class="font-bold text-white mb-1">ZEDEX OFFICIAL STORE</p>
         <p>الدفع عند الاستلام • خدمة عملاء 24/7</p>
     </footer>
 
-    <div id="admin-modal" class="admin-modal">
-        <div class="bg-[#1a1a1a] max-w-md mx-auto mt-10 p-6 rounded-2xl border border-gray-700">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="font-bold text-lg text-[#CCFF00]">🔐 لوحة تحكم المتجر (خاص بالمالك)</h3>
-                <button onclick="closeAdmin()" class="text-gray-400 hover:text-white font-bold text-lg">✕</button>
-            </div>
-            <div id="admin-login">
-                <p class="text-xs text-gray-400 mb-4">أدخل كلمة المرور الخاصة:</p>
-                <input type="password" id="admin-pass" placeholder="كلمة المرور..." class="w-full bg-black border border-gray-700 p-3 rounded-lg mb-3 outline-none focus:border-[#CCFF00]">
-                <button onclick="verifyAdmin()" class="w-full bg-[#CCFF00] text-black font-bold py-3 rounded-lg text-sm">دخول</button>
-            </div>
-            <div id="admin-panel" class="hidden">
-                <p class="text-xs text-[#00e676] mb-4">✅ تم التحقق بنجاح.</p>
-                <div class="space-y-4">
-                    <div>
-                        <label class="block text-xs text-gray-400 mb-1">اسم المتجر</label>
-                        <input type="text" id="edit-name" value="ZEDEX" class="w-full bg-black border border-gray-700 p-2 rounded text-sm outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs text-gray-400 mb-1">رسالة الترحيب</label>
-                        <textarea id="edit-hero" class="w-full bg-black border border-gray-700 p-2 rounded text-sm outline-none">فخامة العطور وأقوى STREETWEAR بسعر يناسبك</textarea>
-                    </div>
-                    <button onclick="saveAdmin()" class="w-full bg-[#CCFF00] text-black font-bold py-3 rounded-lg text-sm">حفظ التعديلات</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
+    <!-- Scripts -->
     <script>
-        let currentLang = 'ar';
-        function toggleLang() {
-            currentLang = currentLang === 'ar' ? 'en' : 'ar';
-            document.documentElement.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
-            document.documentElement.setAttribute('lang', currentLang);
-        }
+        let currentQuantity = 1;
+        let selectedOption = '';
+        let animationFrameId;
 
         function searchProducts() {
             const query = document.getElementById('searchInput').value.toLowerCase();
             document.querySelectorAll('.product-card').forEach(card => {
-                const title = card.querySelector('h4').innerText.toLowerCase();
-                card.style.display = title.includes(query) ? 'flex' : 'none';
+                const title = card.getAttribute('data-name').toLowerCase();
+                const desc = card.getAttribute('data-desc').toLowerCase();
+                card.style.display = (title.includes(query) || desc.includes(query)) ? 'flex' : 'none';
             });
-        }
-
-        function shuffleGrid(containerId) {
-            const container = document.getElementById(containerId);
-            const children = Array.from(container.children);
-            for (let i = children.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [children[i], children[j]] = [children[j], children[i]];
-            }
-            container.innerHTML = '';
-            children.forEach(child => container.appendChild(child));
         }
 
         function filterProducts(cat) {
@@ -339,185 +322,121 @@
                 btn.classList.remove('bg-[#CCFF00]', 'text-black');
                 btn.classList.add('bg-gray-800', 'text-gray-300');
             });
-            if (event && event.target && event.target.classList.contains('cat-btn')) {
-                event.target.classList.remove('bg-gray-800', 'text-gray-300');
-                event.target.classList.add('bg-[#CCFF00]', 'text-black');
-            }
+            event.target.classList.remove('bg-gray-800', 'text-gray-300');
+            event.target.classList.add('bg-[#CCFF00]', 'text-black');
+
             document.querySelectorAll('.product-card').forEach(card => {
                 card.style.display = (cat === 'all' || card.getAttribute('data-category') === cat) ? 'flex' : 'none';
             });
-            shuffleGrid('product-grid');
         }
 
         function resetToHome() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
             document.getElementById('searchInput').value = '';
             closeProductDetail();
+            closeTrending();
             filterProducts('all');
         }
-
-        window.onscroll = function() {
-            const btn = document.getElementById('backToTop');
-            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
-                btn.classList.remove('hidden', 'opacity-0');
-                btn.classList.add('opacity-100');
-            } else {
-                btn.classList.add('opacity-0');
-                setTimeout(() => { if (btn.classList.contains('opacity-0')) btn.classList.add('hidden'); }, 300);
-            }
-        };
-
-        function scrollToTop() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        let animationFrameId;
 
         function openProductDetail(card) {
             const name = card.getAttribute('data-name');
             const price = card.getAttribute('data-price');
             const desc = card.getAttribute('data-desc');
-            const rating = parseInt(card.getAttribute('data-rating') || '5', 10);
+            const rating = card.getAttribute('data-rating');
+            const hasOptions = card.getAttribute('data-has-sizes') === 'true';
+            
+            const imgElement = card.querySelector('img');
+            const imgHtml = imgElement ? `<img src="${imgElement.src}" alt="${name}" class="w-full h-full object-cover">` : 'صورة المنتج';
 
             document.getElementById('detail-title').innerText = name;
             document.getElementById('detail-price').innerText = price;
             document.getElementById('detail-description').innerText = desc;
-            document.getElementById('detail-image').innerText = 'صورة ' + name;
+            document.getElementById('detail-image').innerHTML = imgHtml;
 
-            const ratingContainer = document.getElementById('detail-rating');
-            ratingContainer.innerHTML = '';
-            for (let i = 0; i < 5; i++) ratingContainer.innerHTML += i < rating ? '★' : '☆';
+            // Render Stars
+            const r = Math.floor(parseFloat(rating));
+            document.getElementById('detail-rating').innerHTML = '★'.repeat(r) + '☆'.repeat(5-r);
 
-            document.getElementById('detail-order-btn').onclick = () => orderProduct(name, price);
+            currentQuantity = 1;
+            document.getElementById('detail-quantity').innerText = currentQuantity;
+
+            const sizeContainer = document.getElementById('size-selector-container');
+            const sizeOptions = document.getElementById('size-options');
+            sizeOptions.innerHTML = '';
+
+            if (hasOptions) {
+                sizeContainer.classList.remove('hidden');
+                document.getElementById('selector-label').innerText = name.includes('إكسسوارات') ? 'اختر اللون:' : 'اختر المقاس:';
+                const options = name.includes('إكسسوارات') ? ['اللون الأول', 'اللون الثاني', 'اللون الثالث'] : ['S', 'M', 'L', 'XL'];
+                
+                options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.innerText = opt;
+                    btn.className = 'px-4 py-2 rounded-lg border border-gray-700 font-bold text-sm hover:border-[#CCFF00] transition-all';
+                    btn.onclick = function() {
+                        document.querySelectorAll('#size-options button').forEach(b => {
+                            b.classList.remove('bg-[#CCFF00]', 'text-black', 'border-[#CCFF00]');
+                            b.classList.add('border-gray-700');
+                        });
+                        this.classList.add('bg-[#CCFF00]', 'text-black', 'border-[#CCFF00]');
+                        this.classList.remove('border-gray-700');
+                        selectedOption = opt;
+                    };
+                    sizeOptions.appendChild(btn);
+                });
+                sizeOptions.firstChild.click();
+            } else {
+                sizeContainer.classList.add('hidden');
+                selectedOption = '';
+            }
+
+            document.getElementById('detail-order-btn').onclick = function() {
+                orderProduct(name, price);
+            };
+
             document.getElementById('product-detail-view').style.display = 'block';
-            
-            // Stop snow animation when viewing product details
             cancelAnimationFrame(animationFrameId);
-
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function closeProductDetail() {
             document.getElementById('product-detail-view').style.display = 'none';
-            // Resume snow animation
-            animateSnow();
         }
 
-        function addReview() {
-            const name = document.getElementById('review-name').value.trim();
-            const comment = document.getElementById('review-comment').value.trim();
-            if (!name || !comment) return;
-
-            const newReview = document.createElement('div');
-            newReview.className = 'bg-gray-900 p-3 rounded-lg border border-gray-800';
-            newReview.innerHTML = `
-                <div class="flex justify-between text-xs text-gray-400 mb-1">
-                    <span class="font-bold text-white">${name}</span>
-                    <span class="text-yellow-500">★★★★★</span>
-                </div>
-                <p class="text-xs text-gray-300">${comment}</p>
-            `;
-            document.getElementById('detail-reviews').prepend(newReview);
-            document.getElementById('review-name').value = '';
-            document.getElementById('review-comment').value = '';
+        function changeQuantity(delta) {
+            currentQuantity = Math.max(1, currentQuantity + delta);
+            document.getElementById('detail-quantity').innerText = currentQuantity;
         }
 
         function orderProduct(name, price) {
             const phone = '201106194349';
-            const text = encodeURIComponent(`أنا مهتم بشراء ${name} بسعر ${price}`);
-            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+            let orderText = `أنا مهتم بشراء: ${name}\nالسعر: ${price}\nالكمية: ${currentQuantity}`;
+            if (selectedOption) orderText += `\nالخيار/المقاس: ${selectedOption}`;
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(orderText)}`, '_blank');
         }
 
-        function orderOffer(title) {
+        function orderMysteryBox() {
+            const cat = document.getElementById('mb-category').value;
+            const bdgt = document.getElementById('mb-budget').value;
             const phone = '201106194349';
-            const text = encodeURIComponent(`أنا مهتم بطلب العرض: ${title}`);
-            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+            const text = `طلب صندوق غموض\nالتصنيف: ${cat}\nالميزانية: ${bdgt} ج.م`;
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank');
         }
 
-        function openAdmin() { document.getElementById('admin-modal').classList.add('admin-open'); }
-        function closeAdmin() { document.getElementById('admin-modal').classList.remove('admin-open'); }
-        function verifyAdmin() {
-            const pass = document.getElementById('admin-pass').value;
-            if (pass === 'zedex123' || pass === 'admin') {
-                document.getElementById('admin-login').classList.add('hidden');
-                document.getElementById('admin-panel').classList.remove('hidden');
-            } else {
-                alert('كلمة المرور غير صحيحة!');
-            }
-        }
-        function saveAdmin() {
-            alert('تم حفظ الإعدادات!');
-            closeAdmin();
-        }
-
-        const canvas = document.getElementById('snowCanvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-
-        function resize() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resize);
-        resize();
-
-        class Snowflake {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 4 + 2; // Varying flake sizes
-                this.speedY = Math.random() * 0.8 + 0.2;
-                this.speedX = (Math.random() - 0.5) * 0.4;
-                this.opacity = Math.random() * 0.5 + 0.3;
-                this.angle = Math.random() * Math.PI * 2;
-                this.spinSpeed = (Math.random() - 0.5) * 0.03;
-                this.arms = Math.floor(Math.random() * 2) + 6; // 6 or 7 arms for crystal look
-            }
-            update() {
-                this.y += this.speedY;
-                this.angle += this.spinSpeed;
-                this.x += this.speedX + Math.sin(this.angle) * 0.5;
-                if (this.y > canvas.height) { this.y = -10; this.x = Math.random() * canvas.width; }
-                if (this.x > canvas.width + 20) this.x = -20;
-                else if (this.x < -20) this.x = canvas.width + 20;
-            }
-            draw() {
-                ctx.save();
-                ctx.translate(this.x, this.y);
-                ctx.rotate(this.angle);
-                ctx.beginPath();
-                ctx.strokeStyle = `rgba(255, 255, 255, ${this.opacity})`;
-                ctx.lineWidth = 1;
-                
-                // Draw crystalline arms
-                for (let i = 0; i < this.arms; i++) {
-                    ctx.moveTo(0, 0);
-                    ctx.lineTo(0, this.size);
-                    // Add small side branches
-                    ctx.moveTo(0, this.size * 0.6);
-                    ctx.lineTo(this.size * 0.2, this.size * 0.5);
-                    ctx.moveTo(0, this.size * 0.6);
-                    ctx.lineTo(-this.size * 0.2, this.size * 0.5);
-                    ctx.rotate((Math.PI * 2) / this.arms);
+        function openTrending() {
+            const grid = document.getElementById('trending-grid');
+            grid.innerHTML = '';
+            document.querySelectorAll('.product-card').forEach(card => {
+                if (parseFloat(card.getAttribute('data-rating')) >= 4.5) {
+                    grid.appendChild(card.cloneNode(true));
                 }
-                ctx.stroke();
-                ctx.restore();
-            }
+            });
+            document.getElementById('trending-view').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function initSnow() {
-            particles = Array.from({ length: 25 }, () => new Snowflake());
-        }
-        function animateSnow() {
-            if (document.getElementById('product-detail-view').style.display === 'block') {
-                return;
-            }
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => { p.update(); p.draw(); });
-            animationFrameId = requestAnimationFrame(animateSnow);
-        }
-        initSnow();
-        animateSnow();
+        function closeTrending() { document.getElementById('trending-view').style.display = 'none'; }
     </script>
 </body>
 </html>
