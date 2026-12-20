@@ -3,7 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZEDEX | المتجر الرسمي</title>
+    <title>ZEDEX | المتجر الرسمي لأقوى العطور والـStreetwear</title>
+    <meta name="description" content="تسوق أحدث العطور الفخمة وملابس الـStreetwear بأسعار مميزة وتوصيل سريع من ZEDEX.">
+    
+    <!-- PWA & App Icons -->
+    <meta name="theme-color" content="#000000">
+    <link rel="apple-touch-icon" href="https://res.cloudinary.com/yjc4zzwr/image/upload/f_auto,q_auto/IMG_4589">
+    
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         :root { --bg-color: #111111; --text-color: #ffffff; --accent-color: #00e676; }
@@ -11,53 +17,12 @@
         .hero { background: linear-gradient(135deg, #FF3333 0%, #1a1a1a 100%); }
         .product-card { background: #1a1a1a; border: 1px solid #333; transition: transform 0.3s ease; }
         .product-card:hover { transform: scale(1.02); }
-        .admin-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 50; padding: 20px; overflow-y: auto; }
-        .admin-open { display: block; }
-        canvas#snowCanvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 20;
-        }
-        #product-detail-view, #trending-view {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: #111111;
-            z-index: 60;
-            padding: 20px;
-            overflow-y: auto;
-        }
-        .santa-badge {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            z-index: 30;
-            background: rgba(255, 51, 51, 0.9);
-            color: white;
-            padding: 10px 15px;
-            border-radius: 9999px;
-            font-weight: bold;
-            font-size: 14px;
-            box-shadow: 0 4px 15px rgba(255, 51, 51, 0.4);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            animation: bounce 2s infinite;
-        }
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-            40% { transform: translateY(-10px); }
-            60% { transform: translateY(-5px); }
-        }
+        #product-detail-view, #trending-view { display: none; position: fixed; inset: 0; background: #111111; z-index: 60; padding: 20px; overflow-y: auto; }
+        .santa-badge { position: fixed; bottom: 20px; right: 20px; z-index: 30; background: rgba(255, 51, 51, 0.9); color: white; padding: 10px 15px; border-radius: 9999px; font-weight: bold; font-size: 14px; box-shadow: 0 4px 15px rgba(255, 51, 51, 0.4); display: flex; align-items: center; gap: 8px; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 60% { transform: translateY(-5px); } }
     </style>
 </head>
 <body class="bg-[#111111] text-white">
-
-    <canvas id="snowCanvas"></canvas>
 
     <!-- Santa Badge for New Year -->
     <div class="santa-badge">
@@ -75,12 +40,9 @@
             </div>
         </div>
         <div class="flex items-center gap-2">
-            <!-- Trending Button in Header -->
             <button onclick="openTrending()" class="bg-[#FF3333] hover:bg-red-700 text-white font-bold px-3 py-1.5 rounded text-xs transition-colors flex items-center gap-1">
                 <span>🔥</span> التريند
             </button>
-            <button onclick="toggleLang()" class="bg-gray-800 px-3 py-1 rounded text-xs font-bold border border-gray-600">EN</button>
-            <button onclick="openAdmin()" class="bg-[#CCFF00] text-black px-3 py-1 rounded text-xs font-bold">إدارة المتجر</button>
         </div>
     </header>
 
@@ -93,11 +55,9 @@
 
     <!-- Categories & Search -->
     <nav class="flex flex-col gap-3 mb-6 px-4">
-        <!-- Search Input -->
         <div class="w-full">
             <input type="text" id="searchInput" oninput="searchProducts()" placeholder="🔍 ابحث عن أي منتج بالاسم أو الوصف..." class="w-full bg-gray-900 border border-gray-700 text-white rounded-full px-4 py-2.5 text-sm outline-none focus:border-[#CCFF00] placeholder-gray-500">
         </div>
-        <!-- Category Buttons -->
         <div class="flex justify-center gap-2 overflow-x-auto pb-1">
             <button onclick="filterProducts('all')" class="cat-btn bg-[#CCFF00] text-black font-bold px-4 py-1.5 rounded-full text-sm shrink-0">الكل</button>
             <button onclick="filterProducts('men')" class="cat-btn bg-gray-800 text-gray-300 font-bold px-4 py-1.5 rounded-full text-sm shrink-0">👨 رجالي</button>
@@ -144,14 +104,13 @@
         <h3 class="font-bold text-lg mb-4">جميع المنتجات</h3>
         <div id="product-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4">
 
-            <!-- PRODUCT 1: Stronger With You -->
+            <!-- PRODUCT 1: Stronger With You (Perfume 1) -->
             <div class="product-card rounded-xl p-3 flex flex-col justify-between cursor-pointer" 
                  data-category="men" 
                  data-name="Stronger With You Intensely (100ml)" 
                  data-price="800 ج.م" 
-                 data-desc="عطر فخم وجذاب، يجمع بين نفحات التوابل والفانيليا ليمنحك ثقة تدوم طويلاً. مناسب للمناسبات والسهرات." 
-                 data-rating="4.5"
-                 data-has-sizes="false">
+                 data-desc="عطر فخم وجذاب، يجمع بين نفحات التوابل والفانيليا ليمنحك ثقة تدوم طويلاً." 
+                 data-rating="4.5">
                 <div onclick="openProductDetail(this.parentElement)">
                     <div class="bg-gray-800 h-40 rounded-lg flex items-center justify-center text-xs text-gray-500 mb-2 relative overflow-hidden">
                         <span class="absolute top-2 left-2 bg-[#FF3333] text-white text-[9px] px-2 py-0.5 rounded font-bold">الأكثر طلباً</span>
@@ -169,14 +128,13 @@
                 </div>
             </div>
 
-            <!-- PRODUCT 2: Dior Sauvage -->
+            <!-- PRODUCT 2: Dior Sauvage (Perfume 2) -->
             <div class="product-card rounded-xl p-3 flex flex-col justify-between cursor-pointer" 
                  data-category="men" 
                  data-name="Dior Sauvage Eau de Parfum (100ml)" 
                  data-price="800 ج.م" 
                  data-desc="عطر ذكوري كلاسيكي بلمسة عصرية، يجمع بين الانتعاش والغموض." 
-                 data-rating="5"
-                 data-has-sizes="false">
+                 data-rating="5">
                 <div onclick="openProductDetail(this.parentElement)">
                     <div class="bg-gray-800 h-40 rounded-lg flex items-center justify-center text-xs text-gray-500 mb-2 relative overflow-hidden">
                         <span class="absolute top-2 left-2 bg-blue-600 text-white text-[9px] px-2 py-0.5 rounded font-bold">مميز</span>
@@ -194,14 +152,13 @@
                 </div>
             </div>
 
-            <!-- PRODUCT 3: Purple Heart Diamond -->
+            <!-- PRODUCT 3: Purple Heart Diamond (Perfume 3) -->
             <div class="product-card rounded-xl p-3 flex flex-col justify-between cursor-pointer" 
                  data-category="women" 
                  data-name="Purple Heart Diamond (150ml)" 
                  data-price="800 ج.م" 
                  data-desc="إصدار خاص وحصري، رائحة فريدة وقوية تأسر الحواس." 
-                 data-rating="4"
-                 data-has-sizes="false">
+                 data-rating="4">
                 <div onclick="openProductDetail(this.parentElement)">
                     <div class="bg-gray-800 h-40 rounded-lg flex items-center justify-center text-xs text-gray-500 mb-2 relative overflow-hidden">
                         <span class="absolute top-2 left-2 bg-[#CCFF00] text-black text-[9px] px-2 py-0.5 rounded font-bold">إصدار خاص</span>
@@ -219,15 +176,14 @@
                 </div>
             </div>
 
-            <!-- PRODUCT 4: Accessories (Merged with 3 options/colors) -->
+            <!-- PRODUCT 4: Accessories (Merged into 1 Product Card) -->
             <div class="product-card rounded-xl p-3 flex flex-col justify-between cursor-pointer" 
                  data-category="accessory" 
                  data-name="تشكيلة إكسسوارات ZEDEX" 
                  data-price="150 ج.م" 
-                 data-desc="إكسسوارات عصرية ومتنوعة بتصاميم مميزة. اختر اللون أو التصميم المفضل لك عند الطلب." 
+                 data-desc="إكسسوارات عصرية ومتنوعة بتصاميم وألوان مميزة. اختر اللون المفضل لك من صفحة المنتج." 
                  data-rating="4.5"
-                 data-has-sizes="true"
-                 data-is-pants="false">
+                 data-has-colors="true">
                 <div onclick="openProductDetail(this.parentElement)">
                     <div class="bg-gray-800 h-40 rounded-lg flex items-center justify-center text-xs text-gray-500 mb-2 relative overflow-hidden">
                         <span class="absolute top-2 left-2 bg-green-700 text-white text-[9px] px-2 py-0.5 rounded font-bold">متعدد الألوان</span>
@@ -261,10 +217,10 @@
                 <div id="detail-rating" class="flex gap-1 text-yellow-500 mb-4"></div>
                 <p id="detail-description" class="text-sm text-gray-300 leading-relaxed mb-6 border-b border-gray-800 pb-6"></p>
                 
-                <!-- Size Selector (or Color Selector) -->
-                <div id="size-selector-container" class="mb-4 hidden">
-                    <label class="block text-xs text-gray-400 mb-2 font-bold" id="selector-label">اختر اللون / المقاس:</label>
-                    <div id="size-options" class="flex gap-2"></div>
+                <!-- Color Selector for Accessories -->
+                <div id="color-selector-container" class="mb-4 hidden">
+                    <label class="block text-xs text-gray-400 mb-2 font-bold">اختر اللون:</label>
+                    <div id="color-options" class="flex gap-2"></div>
                 </div>
 
                 <!-- Quantity Selector -->
@@ -305,8 +261,7 @@
     <!-- Scripts -->
     <script>
         let currentQuantity = 1;
-        let selectedOption = '';
-        let animationFrameId;
+        let selectedColor = '';
 
         function searchProducts() {
             const query = document.getElementById('searchInput').value.toLowerCase();
@@ -343,7 +298,7 @@
             const price = card.getAttribute('data-price');
             const desc = card.getAttribute('data-desc');
             const rating = card.getAttribute('data-rating');
-            const hasOptions = card.getAttribute('data-has-sizes') === 'true';
+            const hasColors = card.getAttribute('data-has-colors') === 'true';
             
             const imgElement = card.querySelector('img');
             const imgHtml = imgElement ? `<img src="${imgElement.src}" alt="${name}" class="w-full h-full object-cover">` : 'صورة المنتج';
@@ -353,42 +308,39 @@
             document.getElementById('detail-description').innerText = desc;
             document.getElementById('detail-image').innerHTML = imgHtml;
 
-            // Render Stars
             const r = Math.floor(parseFloat(rating));
             document.getElementById('detail-rating').innerHTML = '★'.repeat(r) + '☆'.repeat(5-r);
 
             currentQuantity = 1;
             document.getElementById('detail-quantity').innerText = currentQuantity;
 
-            const sizeContainer = document.getElementById('size-selector-container');
-            const sizeOptions = document.getElementById('size-options');
-            sizeOptions.innerHTML = '';
+            const colorContainer = document.getElementById('color-selector-container');
+            const colorOptions = document.getElementById('color-options');
+            colorOptions.innerHTML = '';
 
-            if (hasOptions) {
-                sizeContainer.classList.remove('hidden');
-                document.getElementById('selector-label').innerText = name.includes('إكسسوارات') ? 'اختر اللون:' : 'اختر المقاس:';
-                const options = name.includes('إكسسوارات') ? ['اللون الأول', 'اللون الثاني', 'اللون الثالث'] : ['S', 'M', 'L', 'XL'];
-                
+            if (hasColors) {
+                colorContainer.classList.remove('hidden');
+                const options = ['اللون الأول', 'اللون الثاني', 'اللون الثالث'];
                 options.forEach(opt => {
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     btn.innerText = opt;
                     btn.className = 'px-4 py-2 rounded-lg border border-gray-700 font-bold text-sm hover:border-[#CCFF00] transition-all';
                     btn.onclick = function() {
-                        document.querySelectorAll('#size-options button').forEach(b => {
+                        document.querySelectorAll('#color-options button').forEach(b => {
                             b.classList.remove('bg-[#CCFF00]', 'text-black', 'border-[#CCFF00]');
                             b.classList.add('border-gray-700');
                         });
                         this.classList.add('bg-[#CCFF00]', 'text-black', 'border-[#CCFF00]');
                         this.classList.remove('border-gray-700');
-                        selectedOption = opt;
+                        selectedColor = opt;
                     };
-                    sizeOptions.appendChild(btn);
+                    colorOptions.appendChild(btn);
                 });
-                sizeOptions.firstChild.click();
+                colorOptions.firstChild.click();
             } else {
-                sizeContainer.classList.add('hidden');
-                selectedOption = '';
+                colorContainer.classList.add('hidden');
+                selectedColor = '';
             }
 
             document.getElementById('detail-order-btn').onclick = function() {
@@ -396,7 +348,6 @@
             };
 
             document.getElementById('product-detail-view').style.display = 'block';
-            cancelAnimationFrame(animationFrameId);
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -412,7 +363,7 @@
         function orderProduct(name, price) {
             const phone = '201106194349';
             let orderText = `أنا مهتم بشراء: ${name}\nالسعر: ${price}\nالكمية: ${currentQuantity}`;
-            if (selectedOption) orderText += `\nالخيار/المقاس: ${selectedOption}`;
+            if (selectedColor) orderText += `\nاللون: ${selectedColor}`;
             window.open(`https://wa.me/${phone}?text=${encodeURIComponent(orderText)}`, '_blank');
         }
 
