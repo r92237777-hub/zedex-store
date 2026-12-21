@@ -1,483 +1,454 @@
-&lt;!DOCTYPE html&gt;
-&lt;html lang="ar" dir="rtl"&gt;
-&lt;head&gt;
-    &lt;meta charset="UTF-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-    &lt;title&gt;ZEDEX | المتجر الرسمي&lt;/title&gt;
-    &lt;meta name="description" content="تسوق أحدث العطور الفخمة وملابس الـ Streetwear والإكسسوارات بأسعار مميزة وتوصيل سريع من ZEDEX."&gt;
-    &lt;meta name="theme-color" content="#000000"&gt;
-    &lt;link rel="apple-touch-icon" href="https://res.cloudinary.com/yjc4zzwr/image/upload/f_auto,q_auto/IMG_4589"&gt;
-    &lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;
-    &lt;style&gt;
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZEDEX | متجر الأزياء والإكسسوارات والعطور</title>
+    <style>
         :root {
-            --bg-black: #0a0a0a;
-            --card-bg: #141414;
-            --silver: #c0c0c0;
-            --lime: #ccff00;
-            --lime-accent: #00e676;
+            --bg: #050505;
+            --surface: #111113;
+            --surface-2: #18181c;
+            --silver: #c9cdd4;
+            --silver-dim: #8b909a;
+            --lime: #b8ff00;
+            --lime-dark: #8ec900;
+            --border: rgba(201, 205, 212, 0.16);
+            --text: #f4f5f7;
         }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Cairo", "Segoe UI", sans-serif;
+        }
+
         body {
-            background-color: var(--bg-black);
-            color: #ffffff;
-            font-family: sans-serif;
+            background: radial-gradient(circle at top, #17171c 0%, var(--bg) 55%);
+            color: var(--text);
             min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        #snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .app {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            background: rgba(17, 17, 19, 0.85);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 14px;
+            z-index: 10;
+        }
+
+        .brand {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: var(--silver);
+        }
+
+        .brand span {
+            color: var(--lime);
+        }
+
+        .cart-btn {
+            background: var(--lime);
+            color: #050505;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 58px 20px 34px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            color: var(--silver);
+            margin-bottom: 12px;
+        }
+
+        .hero h1 span {
+            color: var(--lime);
+        }
+
+        .hero p {
+            color: var(--silver-dim);
+            max-width: 620px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 26px 0 32px;
+        }
+
+        .filter-btn {
+            background: var(--surface);
+            color: var(--silver);
+            border: 1px solid var(--border);
+            padding: 10px 20px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--lime);
+            color: #050505;
+            border-color: var(--lime);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(17, 17, 19, 0.92);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px;
             display: flex;
             flex-direction: column;
-            position: relative;
-            overflow-x: hidden;
+            justify-content: space-between;
         }
-        .hero {
-            background: linear-gradient(135deg, #1f1f1f 0%, #0a0a0a 55%, #2a2a2a 100%);
-            border-bottom: 1px solid rgba(192, 192, 192, 0.25);
+
+        .card-visual {
+            height: 150px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #1b1b21, #0b0b0d);
+            border: 1px solid rgba(201, 205, 212, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.6rem;
+            margin-bottom: 14px;
         }
-        .product-card {
-            background: var(--card-bg);
-            border: 1px solid rgba(192, 192, 192, 0.25);
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+
+        .badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            color: #050505;
+            background: var(--silver);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            width: fit-content;
         }
-        .product-card:hover {
-            transform: scale(1.02);
+
+        .card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: var(--silver-dim);
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .price {
+            color: var(--lime);
+            font-weight: 900;
+            font-size: 1.1rem;
+        }
+
+        .add-btn {
+            background: transparent;
+            color: var(--silver);
+            border: 1px solid var(--silver);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .add-btn:hover {
+            background: var(--lime);
             border-color: var(--lime);
-            box-shadow: 0 0 16px rgba(204, 255, 0, 0.15);
+            color: #050505;
         }
-        #product-detail-view, #trending-view {
-            display: none;
+
+        .drawer {
             position: fixed;
-            inset: 0;
-            background: var(--bg-black);
-            z-index: 60;
-            padding: 20px;
+            top: 0;
+            left: -380px;
+            width: min(360px, 92vw);
+            height: 100vh;
+            background: #0d0d10;
+            border-right: 1px solid var(--border);
+            z-index: 20;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            transition: left 0.3s ease;
+        }
+
+        .drawer.open {
+            left: 0;
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 16px;
+        }
+
+        .close-btn {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--silver);
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .cart-items {
+            flex: 1;
             overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
-        /* Snow Crystal Effect */
-        .snow-layer {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 50;
-            overflow: hidden;
+
+        .cart-item {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        .snowflake {
-            position: absolute;
-            top: -30px;
-            color: rgba(220, 240, 255, 0.85);
-            text-shadow: 0 0 6px rgba(192, 192, 192, 0.7);
-            user-select: none;
-            animation: snowfall linear infinite;
+
+        .cart-total {
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+            margin-top: 14px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: var(--lime);
         }
-        @keyframes snowfall {
-            0% { transform: translateY(-30px) rotate(0deg); opacity: 0.9; }
-            100% { transform: translateY(105vh) rotate(360deg); opacity: 0.2; }
+
+        footer {
+            text-align: center;
+            color: var(--silver-dim);
+            padding: 40px 10px 20px;
+            font-size: 0.9rem;
         }
-        .mystery-card {
-            background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 60%, #1c2410 100%);
-            border: 1px solid rgba(204, 255, 0, 0.45);
+    </style>
+</head>
+<body>
+    <canvas id="snow-canvas"></canvas>
+    <div class="app">
+        <header>
+            <div class="brand">ZEDE<span>X</span></div>
+            <button class="cart-btn" id="open-cart">
+                السلة (<span id="cart-count">0</span>)
+            </button>
+        </header>
+
+        <section class="hero">
+            <h1>أناقة الشتاء مع <span>ZEDEX</span></h1>
+            <p>تشكيلة حصرية باللون الأسود والفضي واللايم تشمل الأزياء النسائية، الإكسسوارات بسعر 750 جنيه، ومجموعة العطور الفاخرة.</p>
+        </section>
+
+        <nav class="filters" aria-label="تصنيفات المتجر">
+            <button class="filter-btn active" data-filter="all">الكل</button>
+            <button class="filter-btn" data-filter="women">حريمي</button>
+            <button class="filter-btn" data-filter="accessories">إكسسوارات</button>
+            <button class="filter-btn" data-filter="perfumes">عطور</button>
+        </nav>
+
+        <main class="grid" id="product-grid"></main>
+
+        <footer>جميع الحقوق محفوظة &copy; 2026 متجر ZEDEX</footer>
+    </div>
+
+    <aside class="drawer" id="cart-drawer" aria-label="سلة التسوق">
+        <div class="drawer-header">
+            <h2>سلة التسوق</h2>
+            <button class="close-btn" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-total">
+            <span>الإجمالي</span>
+            <span id="cart-total">0 EGP</span>
+        </div>
+    </aside>
+
+    <script>
+        const products = [
+            { id: 1, name: "جاكيت حريمي ZEDEX Frost", category: "women", categoryLabel: "حريمي", price: 1850, icon: "🧥", desc: "جاكيت شتوي أسود بتفاصيل فضية ولمسة لايم، خامة فاخرة ومقاومة للبرد." },
+            { id: 2, name: "سلسلة ZEDEX Silver Link", category: "accessories", categoryLabel: "إكسسوارات", price: 750, icon: "⛓️", desc: "إكسسوار ستانلس ستيل فضي لامع بتصميم عصري يناسب جميع الإطلالات." },
+            { id: 3, name: "نظارة ZEDEX Night Lime", category: "accessories", categoryLabel: "إكسسوارات", price: 750, icon: "🕶️", desc: "نظارة بإطار أسود مطفي وتفاصيل فضية جريئة مع حماية كاملة." },
+            { id: 4, name: "عطر ZEDEX Obsidian Ice", category: "perfumes", categoryLabel: "عطور", price: 1200, icon: "❄️", desc: "مزيج بارد من النعناع والعنبر والأخشاب الداكنة بثبات عالي." },
+            { id: 5, name: "عطر ZEDEX Silver Aura", category: "perfumes", categoryLabel: "عطور", price: 1350, icon: "✨", desc: "رائحة عطرية راقية تجمع بين المسك الأبيض والفانيليا الخفيفة." },
+            { id: 6, name: "عطر ZEDEX Lime Noir", category: "perfumes", categoryLabel: "عطور", price: 1150, icon: "🍋", desc: "افتتاحية منعشة من الليمون الأخضر مع قاعدة شرقية عميقة." }
+        ];
+
+        let cart = [];
+        const grid = document.getElementById("product-grid");
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const cartCount = document.getElementById("cart-count");
+        const cartItems = document.getElementById("cart-items");
+        const cartTotal = document.getElementById("cart-total");
+        const drawer = document.getElementById("cart-drawer");
+
+        function renderProducts(filter) {
+            const list = filter === "all" ? products : products.filter(item => item.category === filter);
+            grid.innerHTML = list.map(item => `
+                <article class="card">
+                    <div>
+                        <div class="card-visual">${item.icon}</div>
+                        <span class="badge">${item.categoryLabel}</span>
+                        <h3>${item.name}</h3>
+                        <p>${item.desc}</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="price">${item.price} EGP</span>
+                        <button class="add-btn" onclick="addToCart(${item.id})">أضف للسلة</button>
+                    </div>
+                </article>
+            `).join("");
         }
-        .star-wrap { display: inline-flex; align-items: center; gap: 2px; direction: ltr; }
-    &lt;/style&gt;
-&lt;/head&gt;
-&lt;body class="bg-[#0a0a0a] text-white"&gt;
 
-    &lt;!-- Snow Crystal Layer --&gt;
-    &lt;div class="snow-layer" id="snow-layer"&gt;&lt;/div&gt;
-
-    &lt;!-- Navbar --&gt;
-    &lt;header class="flex items-center justify-between p-4 bg-black/90 backdrop-blur sticky top-0 z-40 border-b border-gray-700/60"&gt;
-        &lt;div onclick="resetToHome()" class="flex items-center gap-3 cursor-pointer"&gt;
-            &lt;span class="bg-[#CCFF00] text-black font-extrabold px-3 py-1 rounded text-xl"&gt;Z&lt;/span&gt;
-            &lt;div&gt;
-                &lt;h1 class="text-xl font-bold leading-none text-white"&gt;ZEDEX&lt;/h1&gt;
-                &lt;span class="text-[10px] text-[#C0C0C0] tracking-widest"&gt;OFFICIAL STORE&lt;/span&gt;
-            &lt;/div&gt;
-        &lt;/div&gt;
-        &lt;div class="flex items-center gap-2"&gt;
-            &lt;button onclick="openTrending()" class="bg-[#1f1f1f] border border-[#C0C0C0]/40 hover:border-[#CCFF00] text-white font-bold px-3 py-1.5 rounded text-xs transition-colors flex items-center gap-1"&gt;
-                &lt;span&gt;🔥&lt;/span&gt; التريند
-            &lt;/button&gt;
-            &lt;button onclick="document.getElementById('mystery-section').scrollIntoView({behavior:'smooth'})" class="bg-[#CCFF00] hover:bg-lime-400 text-black font-bold px-3 py-1.5 rounded text-xs transition-colors flex items-center gap-1"&gt;
-                &lt;span&gt;🎁&lt;/span&gt; صندوق الغموض
-            &lt;/button&gt;
-        &lt;/div&gt;
-    &lt;/header&gt;
-
-    &lt;!-- Hero Section --&gt;
-    &lt;section class="hero text-center py-10 px-4 rounded-b-3xl mb-6 shadow-xl"&gt;
-        &lt;span class="bg-black/60 text-[#CCFF00] text-xs font-bold px-3 py-1 rounded-full border border-[#CCFF00]/40"&gt;❄️ تشكيلة ZEDEX الحصرية&lt;/span&gt;
-        &lt;h2 class="text-2xl md:text-3xl font-bold mt-4 mb-2 text-white"&gt;فخامة العطور وأقوى الإكسسوارات والـ &lt;span class="text-[#CCFF00]"&gt;STREETWEAR&lt;/span&gt;&lt;/h2&gt;
-        &lt;p class="text-sm text-[#C0C0C0] max-w-sm mx-auto"&gt;اختر منتجاتك، حدد اللون أو الكمية، وابعت الأوردر مباشرة على الواتساب في ثواني.&lt;/p&gt;
-    &lt;/section&gt;
-
-    &lt;!-- Categories &amp; Search --&gt;
-    &lt;nav class="flex flex-col gap-3 mb-6 px-4"&gt;
-        &lt;div class="w-full max-w-2xl mx-auto"&gt;
-            &lt;input type="text" id="searchInput" oninput="searchProducts()" placeholder="🔍 ابحث عن أي منتج بالاسم أو الوصف..." class="w-full bg-[#141414] border border-[#C0C0C0]/30 text-white rounded-full px-4 py-2.5 text-sm outline-none focus:border-[#CCFF00] placeholder-gray-400"&gt;
-        &lt;/div&gt;
-        &lt;div class="flex justify-center gap-2 overflow-x-auto pb-1"&gt;
-            &lt;button onclick="filterProducts('all', this)" class="cat-btn bg-[#CCFF00] text-black font-bold px-4 py-1.5 rounded-full text-sm shrink-0"&gt;الكل&lt;/button&gt;
-            &lt;button onclick="filterProducts('perfumes', this)" class="cat-btn bg-[#1f1f1f] text-[#C0C0C0] border border-[#C0C0C0]/30 font-bold px-4 py-1.5 rounded-full text-sm shrink-0"&gt;✨ العطور&lt;/button&gt;
-            &lt;button onclick="filterProducts('women', this)" class="cat-btn bg-[#1f1f1f] text-[#C0C0C0] border border-[#C0C0C0]/30 font-bold px-4 py-1.5 rounded-full text-sm shrink-0"&gt;👩 النساء&lt;/button&gt;
-            &lt;button onclick="filterProducts('accessory', this)" class="cat-btn bg-[#1f1f1f] text-[#C0C0C0] border border-[#C0C0C0]/30 font-bold px-4 py-1.5 rounded-full text-sm shrink-0"&gt;🔗 إكسسوارات&lt;/button&gt;
-        &lt;/div&gt;
-    &lt;/nav&gt;
-
-    &lt;!-- Mystery Box Section --&gt;
-    &lt;section id="mystery-section" class="px-4 mb-8"&gt;
-        &lt;div class="mystery-card p-5 rounded-2xl shadow-lg max-w-2xl mx-auto"&gt;
-            &lt;div class="flex items-center justify-between mb-2"&gt;
-                &lt;span class="bg-[#CCFF00] text-black text-[10px] px-2.5 py-0.5 rounded-full font-bold"&gt;🎁 فكرة حصرية&lt;/span&gt;
-                &lt;span class="text-xs text-[#C0C0C0] font-bold"&gt;MYSTERY BOX&lt;/span&gt;
-            &lt;/div&gt;
-            &lt;h3 class="font-bold text-xl mb-1 text-white"&gt;صندوق الغموض من ZEDEX&lt;/h3&gt;
-            &lt;p class="text-xs text-[#C0C0C0] mb-4"&gt;اختار التصنيف والميزانية، وهنجهزلك تشكيلة مفاجأة تناسب ذوقك.&lt;/p&gt;
-            &lt;div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4"&gt;
-                &lt;div&gt;
-                    &lt;label class="block text-xs text-[#C0C0C0] mb-1"&gt;التصنيف&lt;/label&gt;
-                    &lt;select id="mysteryCategory" class="w-full bg-black border border-[#C0C0C0]/40 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-[#CCFF00]"&gt;
-                        &lt;option value="عطور"&gt;عطور&lt;/option&gt;
-                        &lt;option value="إكسسوارات"&gt;إكسسوارات&lt;/option&gt;
-                        &lt;option value="ميكس (عطور + إكسسوارات)"&gt;ميكس (عطور + إكسسوارات)&lt;/option&gt;
-                        &lt;option value="نساء"&gt;نساء&lt;/option&gt;
-                    &lt;/select&gt;
-                &lt;/div&gt;
-                &lt;div&gt;
-                    &lt;label class="block text-xs text-[#C0C0C0] mb-1"&gt;الميزانية المقترحة&lt;/label&gt;
-                    &lt;select id="mysteryBudget" class="w-full bg-black border border-[#C0C0C0]/40 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-[#CCFF00]"&gt;
-                        &lt;option value="750 ج.م"&gt;750 ج.م&lt;/option&gt;
-                        &lt;option value="1000 ج.م" selected&gt;1000 ج.م&lt;/option&gt;
-                        &lt;option value="1500 ج.م"&gt;1500 ج.م&lt;/option&gt;
-                        &lt;option value="2000 ج.م"&gt;2000 ج.م&lt;/option&gt;
-                    &lt;/select&gt;
-                &lt;/div&gt;
-            &lt;/div&gt;
-            &lt;button onclick="orderMysteryBox()" class="w-full bg-[#CCFF00] hover:bg-lime-400 text-black font-black py-2.5 rounded-xl text-sm transition-colors"&gt;
-                اطلب صندوق الغموض على واتساب
-            &lt;/button&gt;
-        &lt;/div&gt;
-    &lt;/section&gt;
-
-    &lt;!-- Product Grid --&gt;
-    &lt;main class="flex-1 px-4 mb-12 max-w-6xl mx-auto w-full"&gt;
-        &lt;h3 class="font-bold text-lg mb-4 text-white border-r-4 border-[#CCFF00] pr-3"&gt;جميع المنتجات&lt;/h3&gt;
-        &lt;div id="product-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4"&gt;
-
-            &lt;!-- PERFUME 1: Stronger With You Intensely --&gt;
-            &lt;div class="product-card rounded-xl p-3 flex flex-col justify-between cursor-pointer"
-                 data-category="perfumes"
-                 data-name="Stronger With You Intensely (100ml)"
-                 data-price="1000 ج.م"
-                 data-desc="عطر فخم وجذاب، يجمع بين نفحات التوابل والفانيليا ليمنحك ثقة تدوم طويلاً. مناسب للمناسبات والسهرات."
-                 data-rating="5"
-                 data-image="https://res.cloudinary.com/yjc4zzwr/image/upload/f_auto,q_auto/IMG_4589"&gt;
-                &lt;div onclick="openProductDetail(this.parentElement)"&gt;
-                    &lt;div class="bg-[#1f1f1f] h-40 rounded-lg flex items-center justify-center mb-2 relative overflow-hidden"&gt;
-                        &lt;span class="absolute top-2 left-2 bg-[#CCFF00] text-black text-[9px] px-2 py-0.5 rounded font-bold z-10"&gt;الأكثر طلباً&lt;/span&gt;
-                        &lt;img src="https://res.cloudinary.com/yjc4zzwr/image/upload/f_auto,q_auto/IMG_4589" alt="Stronger With You" class="w-full h-full object-cover"&gt;
-                    &lt;/div&gt;
-                    &lt;span class="text-[10px] text-[#C0C0C0]"&gt;العطور&lt;/span&gt;
-                    &lt;h4 class="font-bold text-sm leading-tight mt-1"&gt;Stronger With You Intensely (100ml)&lt;/h4&gt;
-                    &lt;div class="card-stars mt-1.5" data-stars="5"&gt;&lt;/div&gt;
-                &lt;/div&gt;
-                &lt;div class="mt-3 pt-3 border-t border-gray-800 flex items-center justify-between gap-2"&gt;
-                    &lt;span class="text-base font-black text-[#CCFF00]"&gt;1000 ج.م&lt;/span&gt;
-                    &lt;button onclick="orderProduct('Stronger With You Intensely (100ml)', '1000 ج.م')" class="bg-black border border-[#CCFF00] text-[#CCFF00] hover:bg-[#CCFF00] hover:text-black font-bold text-xs px-2.5 py-1.5 rounded transition-all"&gt;اطلب واتساب&lt;/button&gt;
-                &lt;/div&gt;
-            &lt;/div&gt;
-
-            &lt;!-- PERFUME 2: Dior Sauvage Eau de Parfum --&gt;
-            &lt;div class="product-card rounded-xl p-3 flex flex-col justify-between cursor-pointer"
-                 data-category="perfumes"
-                 data-name="Dior Sauvage Eau de Parfum (100ml)"
-                 data-price="1000 ج.م"
-                 data-desc="عطر ذكوري كلاسيكي بلمسة عصرية، يجمع بين الانتعاش والغموض."
-                 data-rating="4.5"
-                 data-image="https://res.cloudinary.com/yjc4zzwr/image/upload/f_auto,q_auto/IMG_4590"&gt;
-                &lt;div onclick="openProductDetail(this.parentElement)"&gt;
-                    &lt;div class="bg-[#1f1f1f] h-40 rounded-lg flex items-center justify-center mb-2 relative overflow-hidden"&gt;
-                        &lt;span class="absolute top-2 left-2 bg-[#C0C0C0] text-black text-[9px] px-2 py-0.5 rounded font-bold z-10"&gt;مميز&lt;/span&gt;
-                        &lt;img src="https://res.cloudinary.com/yjc4zzwr/image/upload/f_auto,q_auto/IMG_4590" alt="Dior Sauvage" class="w-full h-full object-cover"&gt;
-                    &lt;/div&gt;
-                    &lt;span class="text-[10px] text-[#C0C0C0]"&gt;العطور&lt;/span&gt;
-                    &lt;h4 class="font-bold text-sm leading-tight mt-1"&gt;Dior Sauvage Eau de Parfum (100ml)&lt;/h4&gt;
-                    &lt;div class="card-stars mt-1.5" data-stars="4.5"&gt;&lt;/div&gt;
-                &lt;/div&gt;
-                &lt;div class="mt-3 pt-3 border-t border-gray-800 flex items-center justify-between gap-2"&gt;
-                    &lt;span class="text-base font-black text-[#CCFF00]"&gt;1000 ج.م&lt;/span&gt;
-                    &lt;button onclick="orderProduct('Dior Sauvage Eau de Parfum (100ml)', '1000 ج.م')" class="bg-black border border-[#CCFF00] text-[#CCFF00] hover:bg-[#CCFF00] hover:text-black font-bold text-xs px-2.5 py-1.5 rounded transition-all"&gt;اطلب واتساب&lt;/button&gt;
-                &lt;/div&gt;
-            &lt;/div&gt;
-
-            &lt;!-- PERFUME 3: Purple Heart Diamond --&gt;
-            &lt;div class="product-card rounded-xl p-3 flex flex-col justify-between cursor-pointer"
-                 data-category="perfumes"
-                 data-name="Purple Heart Diamond (150ml)"
-                 data-price="1000 ج.م"
-                 data-desc="إصدار خاص وحصري، رائحة فريدة وقوية تأسر الحواس."
-                 data-rating="4"
-                 data-image="https://res.cloudinary.com/yjc4zzwr/image/upload/f_auto,q_auto/IMG_4591"&gt;
-                &lt;div onclick="openProductDetail(this.parentElement)"&gt;
-                    &lt;div class="bg-[#1f1f1f] h-40 rounded-lg flex items-center justify-center mb-2 relative overflow-hidden"&gt;
-                        &lt;span class="absolute top-2 left-2 bg-[#CCFF00] text-black text-[9px] px-2 py-0.5 rounded font-bold z-10"&gt;إصدار خاص&lt;/span&gt;
-                        &lt;img src="https://res.cloudinary.com/yjc4zzwr/image/upload/f_auto,q_auto/IMG_4591" alt="Purple Heart Diamond" class="w-full h-full object-cover"&gt;
-                    &lt;/div&gt;
-                    &lt;span class="text-[10px] text-[#C0C0C0]"&gt;العطور&lt;/span&gt;
-                    &lt;h4 class="font-bold text-sm leading-tight mt-1"&gt;Purple Heart Diamond (150ml)&lt;/h4&gt;
-                    &lt;div class="card-stars mt-1.5" data-stars="4"&gt;&lt;/div&gt;
-                &lt;/div&gt;
-                &lt;div class="mt-3 pt-3 border-t border-gray-800 flex items-center justify-between gap-2"&gt;
-                    &lt;span class="text-base font-black text-[#CCFF00]"&gt;1000 ج.م&lt;/span&gt;
-                    &lt;button onclick="orderProduct('Purple Heart Diamond (150ml)', '1000 ج.م')" class="bg-black border border-[#CCFF00] text-[#CCFF00] hover:bg-[#CCFF00] hover:text-black font-bold text-xs px-2.5 py-1.5 rounded transition-all"&gt;اطلب واتساب&lt;/button&gt;
-                &lt;/div&gt;
-            &lt;/div&gt;
-
-            &lt;!-- ACCESSORY: 750 EGP --&gt;
-            &lt;div class="product-card rounded-xl p-3 flex flex-col justify-between cursor-pointer"
-                 data-category="accessory"
-                 data-name="تشكيلة إكسسوارات ZEDEX"
-                 data-price="750 ج.م"
-                 data-desc="إكسسوارات عصرية ومتنوعة بتصاميم وألوان مميزة. اطلب الآن عبر واتساب."
-                 data-rating="4.5"
-                 data-image="https://res.cloudinary.com/yjc4zzwr/image/upload/f_auto,q_auto/IMG_4616"&gt;
-                &lt;div onclick="openProductDetail(this.parentElement)"&gt;
-                    &lt;div class="bg-[#1f1f1f] h-40 rounded-lg flex items-center justify-center mb-2 relative overflow-hidden"&gt;
-                        &lt;span class="absolute top-2 left-2 bg-[#C0C0C0] text-black text-[9px] px-2 py-0.5 rounded font-bold z-10"&gt;إكسسوارات&lt;/span&gt;
-                        &lt;img src="https://res.cloudinary.com/yjc4zzwr/image/upload/f_auto,q_auto/IMG_4616" alt="تشكيلة إكسسوارات ZEDEX" class="w-full h-full object-cover"&gt;
-                    &lt;/div&gt;
-                    &lt;span class="text-[10px] text-[#C0C0C0]"&gt;إكسسوارات&lt;/span&gt;
-                    &lt;h4 class="font-bold text-sm leading-tight mt-1"&gt;تشكيلة إكسسوارات ZEDEX&lt;/h4&gt;
-                    &lt;div class="card-stars mt-1.5" data-stars="4.5"&gt;&lt;/div&gt;
-                &lt;/div&gt;
-                &lt;div class="mt-3 pt-3 border-t border-gray-800 flex items-center justify-between gap-2"&gt;
-                    &lt;span class="text-base font-black text-[#CCFF00]"&gt;750 ج.م&lt;/span&gt;
-                    &lt;button onclick="orderProduct('تشكيلة إكسسوارات ZEDEX', '750 ج.م')" class="bg-black border border-[#CCFF00] text-[#CCFF00] hover:bg-[#CCFF00] hover:text-black font-bold text-xs px-2.5 py-1.5 rounded transition-all"&gt;اطلب واتساب&lt;/button&gt;
-                &lt;/div&gt;
-            &lt;/div&gt;
-
-            &lt;!-- WOMEN'S JACKET (Women &amp; All categories) --&gt;
-            &lt;div class="product-card rounded-xl p-3 flex flex-col justify-between cursor-pointer"
-                 data-category="women"
-                 data-name="جاكيت ZEDEX النسائي"
-                 data-price="حدد عبر واتساب"
-                 data-desc="جاكيت نسائي عصري وأنيق متاح بعدة ألوان مختلفة. اضغط على المنتج واختر اللون المناسب لك قبل الطلب عبر الواتساب."
-                 data-rating="4.5"
-                 data-image="https://res.cloudinary.com/yjc4zzwr/image/upload/f_auto,q_auto/temp_image_6A7ECABA-54D2-4024-92C6-13E3D6651CA6"
-                 data-colors='[
-                    {"label":"لون 1","img":"https://res.cloudinary.com/yjc4zzwr/image/upload/f_auto,q_auto/temp_image_6A7ECABA-54D2-4024-92C6-13E3D6651CA6"},
-                    {"label":"لون 2","img":"https://res.cloudinary.com/yjc4zzwr/image/upload/f_auto,q_auto/temp_image_BA083964-773E-4990-9CFA-301055BF8CB0"},
-                    {"label":"لون 3","img":"https://res.cloudinary.com/yjc4zzwr/image/upload/f_auto,q_auto/temp_image_0CDB3A52-C5D4-4DBB-857A-79EFF4C64F21"}
-                 ]'&gt;
-                &lt;div onclick="openProductDetail(this.parentElement)"&gt;
-                    &lt;div class="bg-[#1f1f1f] h-40 rounded-lg flex items-center justify-center mb-2 relative overflow-hidden"&gt;
-                        &lt;span class="absolute top-2 left-2 bg-[#CCFF00] text-black text-[9px] px-2 py-0.5 rounded font-bold z-10"&gt;عدة ألوان&lt;/span&gt;
-                        &lt;img src="https://res.cloudinary.com/yjc4zzwr/image/upload/f_auto,q_auto/temp_image_6A7ECABA-54D2-4024-92C6-13E3D6651CA6" alt="جاكيت ZEDEX النسائي" class="w-full h-full object-cover"&gt;
-                    &lt;/div&gt;
-                    &lt;span class="text-[10px] text-[#C0C0C0]"&gt;النساء&lt;/span&gt;
-                    &lt;h4 class="font-bold text-sm leading-tight mt-1"&gt;جاكيت ZEDEX النسائي (متاح بعدة ألوان)&lt;/h4&gt;
-                    &lt;div class="card-stars mt-1.5" data-stars="4.5"&gt;&lt;/div&gt;
-                &lt;/div&gt;
-                &lt;div class="mt-3 pt-3 border-t border-gray-800 flex items-center justify-between gap-2"&gt;
-                    &lt;span class="text-xs font-bold text-[#CCFF00]"&gt;اختر اللون&lt;/span&gt;
-                    &lt;button onclick="openProductDetail(this.closest('.product-card'))" class="bg-black border border-[#CCFF00] text-[#CCFF00] hover:bg-[#CCFF00] hover:text-black font-bold text-xs px-2.5 py-1.5 rounded transition-all"&gt;التفاصيل&lt;/button&gt;
-                &lt;/div&gt;
-            &lt;/div&gt;
-
-        &lt;/div&gt;
-    &lt;/main&gt;
-
-    &lt;!-- Footer --&gt;
-    &lt;footer class="bg-black border-t border-[#C0C0C0]/20 text-center py-4 text-xs text-[#C0C0C0]"&gt;
-        © 2026 ZEDEX Official Store — جميع الحقوق محفوظة
-    &lt;/footer&gt;
-
-    &lt;!-- Product Detail Modal --&gt;
-    &lt;div id="product-detail-view"&gt;
-        &lt;div class="max-w-lg mx-auto"&gt;
-            &lt;button onclick="closeProductDetail()" class="mb-4 bg-[#1f1f1f] border border-[#C0C0C0]/30 px-4 py-2 rounded-lg text-sm font-bold text-white"&gt;← رجوع للمتجر&lt;/button&gt;
-            &lt;img id="detail-img" src="" alt="" class="w-full h-72 object-cover rounded-2xl mb-4 bg-[#141414] border border-[#C0C0C0]/20"&gt;
-            &lt;h2 id="detail-name" class="text-2xl font-bold mb-1"&gt;&lt;/h2&gt;
-            &lt;div id="detail-stars" class="mb-2"&gt;&lt;/div&gt;
-            &lt;p id="detail-price" class="text-xl font-black text-[#CCFF00] mb-3"&gt;&lt;/p&gt;
-            &lt;p id="detail-desc" class="text-sm text-[#C0C0C0] mb-4 leading-relaxed"&gt;&lt;/p&gt;
-
-            &lt;!-- Color Selector --&gt;
-            &lt;div id="color-section" class="hidden mb-4"&gt;
-                &lt;label class="block text-sm font-bold mb-2"&gt;اختر اللون:&lt;/label&gt;
-                &lt;div id="color-options" class="flex gap-2 flex-wrap"&gt;&lt;/div&gt;
-            &lt;/div&gt;
-
-            &lt;!-- Quantity --&gt;
-            &lt;div class="flex items-center gap-4 mb-6"&gt;
-                &lt;span class="text-sm font-bold"&gt;الكمية:&lt;/span&gt;
-                &lt;div class="flex items-center gap-3 bg-[#141414] px-3 py-1.5 rounded-lg border border-[#C0C0C0]/30"&gt;
-                    &lt;button onclick="changeQty(-1)" class="text-lg font-bold px-2"&gt;-&lt;/button&gt;
-                    &lt;span id="detail-qty" class="font-bold"&gt;1&lt;/span&gt;
-                    &lt;button onclick="changeQty(1)" class="text-lg font-bold px-2"&gt;+&lt;/button&gt;
-                &lt;/div&gt;
-            &lt;/div&gt;
-
-            &lt;button onclick="orderFromDetail()" class="w-full bg-[#CCFF00] hover:bg-lime-400 text-black font-black py-3 rounded-xl text-base transition-colors"&gt;
-                اطلب الآن عبر واتساب
-            &lt;/button&gt;
-        &lt;/div&gt;
-    &lt;/div&gt;
-
-    &lt;!-- Trending View --&gt;
-    &lt;div id="trending-view"&gt;
-        &lt;div class="max-w-lg mx-auto"&gt;
-            &lt;button onclick="closeTrending()" class="mb-4 bg-[#1f1f1f] border border-[#C0C0C0]/30 px-4 py-2 rounded-lg text-sm font-bold text-white"&gt;← رجوع للمتجر&lt;/button&gt;
-            &lt;h2 class="text-2xl font-bold mb-4"&gt;🔥 الأكثر طلباً في ZEDEX&lt;/h2&gt;
-            &lt;div class="space-y-3"&gt;
-                &lt;div class="bg-[#141414] p-4 rounded-xl border border-[#C0C0C0]/25 flex items-center gap-3"&gt;
-                    &lt;img src="https://res.cloudinary.com/yjc4zzwr/image/upload/f_auto,q_auto/IMG_4589" class="w-16 h-16 rounded-lg object-cover"&gt;
-                    &lt;div&gt;
-                        &lt;h4 class="font-bold"&gt;Stronger With You Intensely&lt;/h4&gt;
-                        &lt;div class="card-stars mt-1" data-stars="5"&gt;&lt;/div&gt;
-                        &lt;p class="text-xs text-[#CCFF00] font-bold mt-1"&gt;1000 ج.م&lt;/p&gt;
-                    &lt;/div&gt;
-                &lt;/div&gt;
-                &lt;div class="bg-[#141414] p-4 rounded-xl border border-[#C0C0C0]/25 flex items-center gap-3"&gt;
-                    &lt;img src="https://res.cloudinary.com/yjc4zzwr/image/upload/f_auto,q_auto/IMG_4590" class="w-16 h-16 rounded-lg object-cover"&gt;
-                    &lt;div&gt;
-                        &lt;h4 class="font-bold"&gt;Dior Sauvage Eau de Parfum&lt;/h4&gt;
-                        &lt;div class="card-stars mt-1" data-stars="4.5"&gt;&lt;/div&gt;
-                        &lt;p class="text-xs text-[#CCFF00] font-bold mt-1"&gt;1000 ج.م&lt;/p&gt;
-                    &lt;/div&gt;
-                &lt;/div&gt;
-            &lt;/div&gt;
-        &lt;/div&gt;
-    &lt;/div&gt;
-
-    &lt;script&gt;
-        const WHATSAPP_NUMBER = "201106194349";
-        let currentProduct = null;
-        let selectedColor = "";
-        let qty = 1;
-
-        // Snow Crystal Generator
-        (function createSnow() {
-            const layer = document.getElementById('snow-layer');
-            const crystals = ['❄', '❅', '❆', '•'];
-            for (let i = 0; i &lt; 35; i++) {
-                const flake = document.createElement('span');
-                flake.className = 'snowflake';
-                flake.textContent = crystals[Math.floor(Math.random() * crystals.length)];
-                flake.style.left = Math.random() * 100 + 'vw';
-                flake.style.fontSize = (10 + Math.random() * 14) + 'px';
-                flake.style.animationDuration = (6 + Math.random() * 8) + 's';
-                flake.style.animationDelay = (Math.random() * 6) + 's';
-                layer.appendChild(flake);
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            if (product) {
+                cart.push(product);
+                updateCart();
             }
-        })();
-
-        function renderStarsHTML(rating) {
-            const full = Math.floor(rating);
-            const hasHalf = (rating - full) &gt;= 0.5;
-            let html = '&lt;span class="star-wrap" aria-label="تقييم ' + rating + ' من 5"&gt;';
-            for (let i = 1; i &lt;= 5; i++) {
-                if (i &lt;= full) {
-                    html += '&lt;span style="color:#CCFF00;font-size:14px;"&gt;★&lt;/span&gt;';
-                } else if (i === full + 1 &amp;&amp; hasHalf) {
-                    html += '&lt;span style="background:linear-gradient(90deg,#CCFF00 50%,#4B5563 50%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:14px;"&gt;★&lt;/span&gt;';
-                } else {
-                    html += '&lt;span style="color:#4B5563;font-size:14px;"&gt;★&lt;/span&gt;';
-                }
-            }
-            html += '&lt;span class="text-[10px] text-[#C0C0C0] mr-1"&gt;(' + rating + ')&lt;/span&gt;&lt;/span&gt;';
-            return html;
         }
 
-        document.querySelectorAll('.card-stars').forEach(el =&gt; {
-            el.innerHTML = renderStarsHTML(parseFloat(el.dataset.stars || "5"));
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function updateCart() {
+            cartCount.textContent = cart.length;
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            cartTotal.textContent = total + " EGP";
+            cartItems.innerHTML = cart.length
+                ? cart.map((item, i) => `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${item.name}</strong><br />
+                            <span style="color: var(--lime);">${item.price} EGP</span>
+                        </div>
+                        <button class="close-btn" onclick="removeFromCart(${i})">&times;</button>
+                    </div>
+                `).join("")
+                : "<p style='color: var(--silver-dim); text-align: center;'>السلة فارغة حالياً.</p>";
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterButtons.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                renderProducts(btn.dataset.filter);
+            });
         });
 
-        function filterProducts(cat, btn) {
-            document.querySelectorAll('.cat-btn').forEach(b =&gt; {
-                b.className = 'cat-btn bg-[#1f1f1f] text-[#C0C0C0] border border-[#C0C0C0]/30 font-bold px-4 py-1.5 rounded-full text-sm shrink-0';
-            });
-            if (btn) {
-                btn.className = 'cat-btn bg-[#CCFF00] text-black font-bold px-4 py-1.5 rounded-full text-sm shrink-0';
+        document.getElementById("open-cart").addEventListener("click", () => drawer.classList.add("open"));
+        document.getElementById("close-cart").addEventListener("click", () => drawer.classList.remove("open"));
+
+        const canvas = document.getElementById("snow-canvas");
+        const ctx = canvas.getContext("2d");
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        const flakes = Array.from({ length: 65 }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 2.5 + 1,
+            s: Math.random() * 1.1 + 0.4,
+            d: Math.random() * 0.6 - 0.3
+        }));
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = "rgba(220, 226, 235, 0.78)";
+            ctx.beginPath();
+            for (const f of flakes) {
+                ctx.moveTo(f.x, f.y);
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
             }
-            document.querySelectorAll('.product-card').forEach(card =&gt; {
-                card.style.display = (cat === 'all' || card.dataset.category === cat) ? 'flex' : 'none';
-            });
-        }
+            ctx.fill();
 
-        function searchProducts() {
-            const q = document.getElementById('searchInput').value.toLowerCase();
-            document.querySelectorAll('.product-card').forEach(card =&gt; {
-                const text = (card.dataset.name + " " + card.dataset.desc).toLowerCase();
-                card.style.display = text.includes(q) ? 'flex' : 'none';
-            });
-        }
-
-        function openProductDetail(card) {
-            currentProduct = card;
-            qty = 1;
-            selectedColor = "";
-            document.getElementById('detail-qty').innerText = qty;
-            document.getElementById('detail-name').innerText = card.dataset.name;
-            document.getElementById('detail-price').innerText = card.dataset.price;
-            document.getElementById('detail-desc').innerText = card.dataset.desc;
-            document.getElementById('detail-img').src = card.dataset.image || '';
-            document.getElementById('detail-stars').innerHTML = renderStarsHTML(parseFloat(card.dataset.rating || "5"));
-
-            const colorSection = document.getElementById('color-section');
-            const colorOptions = document.getElementById('color-options');
-            colorOptions.innerHTML = '';
-
-            if (card.dataset.colors) {
-                const colors = JSON.parse(card.dataset.colors);
-                colorSection.classList.remove('hidden');
-                colors.forEach((c, idx) =&gt; {
-                    const b = document.createElement('button');
-                    b.className = "px-3 py-1.5 rounded-lg border text-xs font-bold " + (idx === 0 ? "border-[#CCFF00] bg-[#CCFF00] text-black" : "border-[#C0C0C0]/40 bg-[#141414] text-white");
-                    b.innerText = c.label;
-                    if (idx === 0) selectedColor = c.label;
-                    b.onclick = () =&gt; {
-                        selectedColor = c.label;
-                        document.getElementById('detail-img').src = c.img;
-                        colorOptions.querySelectorAll('button').forEach(x =&gt; {
-                            x.className = "px-3 py-1.5 rounded-lg border text-xs font-bold border-[#C0C0C0]/40 bg-[#141414] text-white";
-                        });
-                        b.className = "px-3 py-1.5 rounded-lg border text-xs font-bold border-[#CCFF00] bg-[#CCFF00] text-black";
-                    };
-                    colorOptions.appendChild(b);
-                });
-            } else {
-                colorSection.classList.add('hidden');
+            for (const f of flakes) {
+                f.y += f.s;
+                f.x += f.d;
+                if (f.y > height) { f.y = -5; f.x = Math.random() * width; }
+                if (f.x > width) f.x = 0;
+                if (f.x < 0) f.x = width;
             }
-
-            document.getElementById('product-detail-view').style.display = 'block';
+            requestAnimationFrame(drawSnow);
         }
 
-        function closeProductDetail() { document.getElementById('product-detail-view').style.display = 'none'; }
-        function openTrending() { document.getElementById('trending-view').style.display = 'block'; }
-        function closeTrending() { document.getElementById('trending-view').style.display = 'none'; }
-        function resetToHome() {
-            closeProductDetail();
-            closeTrending();
-            const firstBtn = document.querySelector('.cat-btn');
-            filterProducts('all', firstBtn);
-        }
-        function changeQty(d) { qty = Math.max(1, qty + d); document.getElementById('detail-qty').innerText = qty; }
+        window.addEventListener("resize", () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
 
-        function orderProduct(name, price) {
-            const msg = encodeURIComponent(`مرحباً ZEDEX، أريد طلب:\nالمنتج: ${name}\nالسعر: ${price}`);
-            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
-        }
-
-        function orderFromDetail() {
-            if (!currentProduct) return;
-            const colorLine = selectedColor ? `\nاللون: ${selectedColor}` : '';
-            const msg = encodeURIComponent(`مرحباً ZEDEX، أريد طلب:\nالمنتج: ${currentProduct.dataset.name}${colorLine}\nالكمية: ${qty}\nالسعر: ${currentProduct.dataset.price}`);
-            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
-        }
-
-        function orderMysteryBox() {
-            const cat = document.getElementById('mysteryCategory').value;
-            const budget = document.getElementById('mysteryBudget').value;
-            const msg = encodeURIComponent(`مرحباً ZEDEX، أريد طلب صندوق الغموض (Mystery Box) 🎁\nالتصنيف: ${cat}\nالميزانية: ${budget}`);
-            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
-        }
-    &lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+        renderProducts("all");
+        updateCart();
+        drawSnow();
+    </script>
+</body>
+</html>
