@@ -176,18 +176,18 @@
                 </div>
             </div>
 
-            <!-- PRODUCT 4: Accessories -->
+            <!-- PRODUCT 4: Accessories (Updated Price: 750 EGP & Colors) -->
             <div class="product-card rounded-xl p-3 flex flex-col justify-between cursor-pointer" onclick="openProductDetail(this)"
                  data-category="accessory" 
                  data-name="تشكيلة إكسسوارات ZEDEX" 
-                 data-price="150 ج.م" 
+                 data-price="750 ج.م" 
                  data-desc="إكسسوارات عصرية ومتنوعة بتصاميم وألوان مميزة. اختر اللون المفضل لك من صفحة المنتج." 
                  data-rating="4.5"
                  data-has-colors="true">
                 <div>
                     <div class="bg-gray-800 h-40 rounded-lg flex items-center justify-center text-xs text-gray-500 mb-2 relative overflow-hidden">
                         <span class="absolute top-2 left-2 bg-green-700 text-white text-[9px] px-2 py-0.5 rounded font-bold">متعدد الألوان</span>
-                        <img src="https://res.cloudinary.com/yjc4zzwr/image/upload/f_auto,q_auto/temp_image_6A7ECABA-54D2-4024-92C6-13E3D6651CA6" alt="Accessory" class="w-full h-full object-cover">
+                        <img src="https://res.cloudinary.com/yjc4zzwr/image/upload/f_auto,q_auto/temp_image_BA083964-773E-4990-9CFA-301055BF8CB0" alt="Accessory" class="w-full h-full object-cover">
                     </div>
                     <span class="text-[10px] text-gray-400">إكسسوارات</span>
                     <h4 class="font-bold text-sm leading-tight mt-1">تشكيلة إكسسوارات ZEDEX</h4>
@@ -196,8 +196,8 @@
                     </div>
                 </div>
                 <div class="mt-4 pt-3 border-t border-gray-800 flex items-center justify-between">
-                    <span class="text-lg font-black text-[#00e676]">150 ج.م</span>
-                    <button onclick="event.stopPropagation(); orderProduct('تشكيلة إكسسوارات ZEDEX', '150 ج.م');" class="bg-black border border-[#00e676] text-[#00e676] hover:bg-[#00e676] hover:text-black font-bold text-xs px-3 py-1.5 rounded transition-all">اطلب واتساب</button>
+                    <span class="text-lg font-black text-[#00e676]">750 ج.م</span>
+                    <button onclick="event.stopPropagation(); orderProduct('تشكيلة إكسسوارات ZEDEX', '750 ج.م');" class="bg-black border border-[#00e676] text-[#00e676] hover:bg-[#00e676] hover:text-black font-bold text-xs px-3 py-1.5 rounded transition-all">اطلب واتساب</button>
                 </div>
             </div>
 
@@ -311,7 +311,7 @@
             document.getElementById('detail-description').innerText = desc;
             document.getElementById('detail-image').innerHTML = imgHtml;
 
-            // Render Stars accurately (handling 0.5 ratings cleanly)
+            // Render Stars accurately
             const fullStars = Math.floor(rating);
             const hasHalf = rating - fullStars >= 0.5;
             let starsHtml = '★'.repeat(fullStars);
@@ -329,7 +329,8 @@
 
             if (hasColors) {
                 colorContainer.classList.remove('hidden');
-                const options = ['اللون الأول', 'اللون الثاني', 'اللون الثالث'];
+                // Updated Color options based on images
+                const options = ['الأسود الكلاسيكي', 'الفضي اللامع', 'الرمادي المطفي'];
                 options.forEach(opt => {
                     const btn = document.createElement('button');
                     btn.type = 'button';
